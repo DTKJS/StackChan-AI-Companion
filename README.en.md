@@ -56,4 +56,14 @@ Plugins send the source, a SHA-256 hash of the session ID, a state, and an optio
 - [Checksums and offline tests](DEVELOPMENT.en.md) · [Firmware build](firmware/README.en.md) · [Release notes](RELEASE-NOTES.en.md)
 - [State codes](bridge/events.py) · [Expression mapping](firmware/StackChanStatus/neon_state.h) · [Third-party notices](firmware/licenses/README.en.md)
 
+## Contributors and acknowledgments
+
+Created and maintained by **DTKJS**, with development assistance from **DeepSeek V4.1 Flash** (via DSH) and **GPT-6.3 Astra** (via OpenAI Codex).
+
+Thanks to M5Stack and the community for creating [StackChan](https://github.com/m5stack/StackChan) together.
+
+*One human, two AI models, one little desktop companion.*
+
+---
+
 This community project is not an official product of the device manufacturer or AI platforms. No open-source license has been selected for the project.

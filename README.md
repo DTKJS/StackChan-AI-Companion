@@ -56,4 +56,14 @@
 - [文件校验与离线测试](DEVELOPMENT.md) · [固件构建](firmware/README.md) · [版本说明](RELEASE-NOTES.md)
 - [状态编码](bridge/events.py) · [表情映射](firmware/StackChanStatus/neon_state.h) · [第三方组件声明](firmware/licenses/README.md)
 
+## 贡献者与致谢
+
+本项目由 **DTKJS** 发起并维护，**DeepSeek V4.1 Flash**（DSH）和 **GPT-6.3 Astra**（OpenAI Codex）协助开发。
+
+感谢 M5Stack 和社区成员共同打造了 [StackChan](https://github.com/m5stack/StackChan)。
+
+*一个人，两个 AI 模型，一台桌面机器人。*
+
+---
+
 本项目由社区维护，并非设备厂商或 AI 平台的官方产品。项目尚未指定开源许可证。
