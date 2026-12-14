@@ -1,0 +1,11 @@
+{
+  "name": "stackchan-local",
+  "plugins": [
+    {
+      "name": "stackchan-codex",
+      "source": {"source": "local", "path": "./plugins/stackchan-codex"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

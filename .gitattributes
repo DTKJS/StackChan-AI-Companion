@@ -1,0 +1,6 @@
+# Preserve release hashes across checkouts.
+* -text
+*.dll binary
+*.bin binary
+*.gif binary
+*.png binary

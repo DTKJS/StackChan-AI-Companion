@@ -1,0 +1,136 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PreModelRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PostModelRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/status.py\"",
+            "commandWindows": "cmd.exe /d /c \"%PLUGIN_ROOT%\\hooks\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}

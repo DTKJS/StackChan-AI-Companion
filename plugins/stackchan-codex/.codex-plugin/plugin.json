@@ -1,0 +1,16 @@
+{
+  "name": "stackchan-codex",
+  "version": "0.3.0",
+  "description": "Show local Codex activity on the M5Stack StackChan desk companion.",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "StackChan Codex Status",
+    "shortDescription": "Show Codex phases on a StackChan",
+    "longDescription": "A local-only lifecycle hook that sends hashed session IDs and coarse activity labels to a loopback StackChan bridge.",
+    "developerName": "Local workspace",
+    "category": "Productivity",
+    "capabilities": [
+      "Local lifecycle hooks"
+    ]
+  }
+}
