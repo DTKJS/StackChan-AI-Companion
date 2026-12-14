@@ -5,6 +5,9 @@ window.__ModuleLoader__.load({
   factory(require) {
     const React = require('react');
     const h = React.createElement;
+    const language = globalThis.document?.documentElement?.lang || globalThis.navigator?.language || 'zh';
+    const isEnglish = /^en(?:-|$)/i.test(language);
+    const text = (zh, en) => isEnglish ? en : zh;
 
     const LABEL = { opacity: 0.75, fontSize: 13, marginRight: 10 };
     const ROW = { display: 'flex', alignItems: 'center', gap: 8, padding: '8px 0' };
@@ -38,7 +41,7 @@ window.__ModuleLoader__.load({
       const [config, setConfig] = React.useState(null);
       const [ports, setPorts] = React.useState([]);
       const [bridge, setBridge] = React.useState(false);
-      const [note, setNote] = React.useState('读取中…');
+      const [note, setNote] = React.useState(text('正在读取设置…', 'Loading settings…'));
       const [busy, setBusy] = React.useState(false);
 
       const load = React.useCallback(() => {
@@ -47,9 +50,9 @@ window.__ModuleLoader__.load({
             setConfig(data.config);
             setPorts(data.ports);
             setBridge(data.bridge);
-            setNote(data.bridge ? '桥接在线' : '桥接离线');
+            setNote(data.bridge ? text('桥接程序可访问', 'Bridge reachable') : text('无法连接到桥接程序', 'Bridge unavailable'));
           })
-          .catch(error => setNote(`读取失败：${error.message}`));
+          .catch(error => setNote(text('读取设置失败：', 'Could not load settings: ') + error.message));
       }, []);
       React.useEffect(() => { load(); }, [load]);
 
@@ -59,19 +62,19 @@ window.__ModuleLoader__.load({
         setBusy(true);
         action()
           .then(load)
-          .catch(error => setNote(`操作失败：${error.message}`))
+          .catch(error => setNote(text('操作失败：', 'Action failed: ') + error.message))
           .finally(() => setBusy(false));
       };
 
-      if (!config) return h('div', { style: { fontSize: 13, opacity: 0.8 } }, note || '读取中…');
+      if (!config) return h('div', { style: { fontSize: 13, opacity: 0.8 } }, note || text('正在读取设置…', 'Loading settings…'));
 
       return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 4, maxWidth: 640 } },
         h('div', { style: { fontSize: 15, fontWeight: 600, marginBottom: 6 } }, 'StackChan Status'),
         h('div', { style: { fontSize: 12, opacity: 0.6, marginBottom: 10 } },
-          'USB 小机器人状态显示：开机自动拉起桥接，会话状态实时投到屏幕上。'),
+          text('通过 USB 或蓝牙（BLE）显示 DSH 的工作状态。请在 stackchan-status.json 中设置连接模式和蓝牙地址。', 'Display DSH activity over USB or Bluetooth LE. Set the connection mode and Bluetooth address in stackchan-status.json.')),
 
         h('div', { style: ROW },
-          h('span', { style: LABEL }, '串口'),
+          h('span', { style: LABEL }, text('USB 串口', 'USB serial port')),
           h('select', {
             value: config.comPort,
             style: FIELD,
@@ -84,22 +87,22 @@ window.__ModuleLoader__.load({
             onClick: () => run(async () => {
               const data = await api('/stackchan/config');
               setPorts(data.ports);
-              setNote(data.ports.length ? `检测到 ${data.ports.join(' / ')}` : '没有检测到串口');
+              setNote(data.ports.length ? text('已检测到串口：', 'Ports found: ') + data.ports.join(' / ') : text('未检测到可用串口', 'No serial ports detected'));
             }),
-          }, '检测串口')),
+          }, text('检测串口', 'Scan ports'))),
 
         h('div', { style: ROW },
-          h('span', { style: LABEL }, '桥接端口'),
+          h('span', { style: LABEL }, text('桥接端口', 'Bridge port')),
           h('input', {
             value: String(config.bridgePort),
             style: { ...FIELD, minWidth: 90 },
             onChange: event => change('bridgePort', Number(event.target.value) || 0),
           })),
         h('div', { style: ROW },
-          h('span', { style: LABEL }, 'Python 路径'),
+          h('span', { style: LABEL }, text('Python 路径', 'Python path')),
           h('input', {
             value: config.pythonPath ?? '',
-            placeholder: '留空 = 内置 Codex 运行时',
+            placeholder: text('请输入 python.exe 的完整路径', 'Full path to python.exe'),
             style: { ...FIELD, flex: 1 },
             onChange: event => change('pythonPath', event.target.value),
           })),
@@ -110,25 +113,25 @@ window.__ModuleLoader__.load({
               checked: !!config.autoStartBridge,
               onChange: event => change('autoStartBridge', event.target.checked),
             }),
-            h('span', { style: { ...LABEL, marginRight: 0 } }, '随 DSH 启动而启动'))),
+            h('span', { style: { ...LABEL, marginRight: 0 } }, text('启动 DSH 时自动启动桥接程序', 'Start the bridge with DSH')))),
         h('div', { style: { ...ROW, marginTop: 6 } },
           h('button', {
             style: BUTTON,
             disabled: busy,
             onClick: () => run(() => api('/stackchan/save', config)),
-          }, '保存并重启桥接'),
+          }, text('保存并重启桥接', 'Save and restart bridge')),
           h('button', {
             style: BUTTON,
             disabled: busy,
             onClick: () => run(() => api('/stackchan/restart', {})),
-          }, '重启桥接'),
+          }, text('重启桥接', 'Restart bridge')),
           h('button', {
             style: BUTTON,
             disabled: busy,
             onClick: () => run(() => api('/stackchan/selftest', {})),
-          }, '跑一遍自检')),
+          }, text('运行自检', 'Run self-test'))),
         h('div', { style: { fontSize: 12, opacity: 0.7, marginTop: 8 } },
-          `${note}${bridge ? '' : '（设备不会亮灯）'}`));
+          `${note}${bridge ? '' : text('（无法发送状态）', ' (cannot send updates)')}`));
     }
 
     return {

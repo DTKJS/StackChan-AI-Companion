@@ -1,7 +1,7 @@
 {
   "name": "stackchan-status",
   "version": "0.5.0",
-  "description": "StackChan desk indicator: mirrors DSH session phases onto the USB bridge, with a settings page",
+  "description": "Show DSH activity on StackChan over USB or Bluetooth LE and manage the local bridge in Settings.",
   "type": "module",
   "exports": {
     ".": "./index.mjs",

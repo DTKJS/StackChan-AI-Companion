@@ -1,7 +1,7 @@
 // DeepSeek Harness → StackChan status bridge.
 // Observes the session log and forwards only a hashed session token plus a coarse
 // phase to the local bridge (127.0.0.1:47653 by default). Prompts, tool arguments and
-// tool output never leave this process. The plugin also supervises the USB bridge so
+// tool output never leave this process. The plugin also supervises the local bridge so
 // no separate terminal window is needed.
 import { createHash } from 'node:crypto';
 import { request } from 'node:http';
@@ -460,7 +460,7 @@ function bridgeUp(port) {
   });
 }
 
-// Start the USB bridge only when nothing is listening on its port already. The PATH
+// Start the local bridge only when nothing is listening on its port already. The PATH
 // `python.exe` on some machines is the Microsoft Store stub, so prefer a runtime that
 // is known to carry pyserial.
 async function startBridge(settings) {
@@ -699,7 +699,7 @@ export function apply(ctx) {
         path: '/stackchan/selftest',
         handler: async (req, res) => {
           if (!(await bridgeUp(settings.bridgePort))) {
-            return respond(res, 409, { error: '桥接离线，先点“重启桥接”' });
+            return respond(res, 409, { error: '无法连接到桥接程序，请检查启动设置。Bridge unavailable. Check startup settings.' });
           }
           log('selftest started');
           (async () => {

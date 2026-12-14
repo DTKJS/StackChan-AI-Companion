@@ -1,14 +1,22 @@
-# Codex · 可选活动来源
+# Codex 可选事件与隐私说明
 
-常规安装无需本页配置。以下示例来自本地集成环境；请先核对本机版本。
+**简体中文** · [English](OPTIONAL-EVENTS.en.md)
 
-### 桌面内置搜索（可选，0.2.0 和 0.3.0 均可）
+正常使用 USB 或蓝牙不需要配置遥测。以下功能用于补充插件钩子未提供的活动信息，彼此独立。如果现有状态显示已满足需求，请保留默认设置。
 
-DSH 订阅 `session/event`，Codex 使用插件钩子加本机 OTLP/HTTP JSON。桥接在同一个回环地址和端口接收 `/event` 和 `/v1/logs`，不启动额外进程，不依赖历史记录。收到 `response.web_search_call.in_progress` 或 `.searching` 后显示 `WEBSEARCHING`，收到 `.completed` 或请求终止后撤销。仅作用于已有插件会话的 `THINKING` 状态，不会用迟到的记录覆盖工具、审批或终态。默认导出有批次延迟；同批内已经结束的搜索不补播。
+## 默认状态来源
 
-**隐私与启用范围：** 该选项会影响共用此配置的 Codex 客户端，不限于当前会话。即使禁用问题、回复、增量和工具输出，导出包仍可能带有命令参数、账号或模型等元数据。不要指向远程地址。只有在信任本机、确认端口由桥接占用且接受这一范围时才启用。桥接只将事件名、类型、时间戳和哈希后的会话 ID 用于判定，不记录原始请求，USB 只发送固定状态。若已使用其他 OTLP 收集器，请勿覆盖。未配置时保持原有钩子行为。
+- 插件通过本机 `/event` 上报来源、会话 ID 的 SHA-256 哈希、基础状态和可选的固定标签。工具参数只在本地用于判断任务类型，不随该请求发送。
+- 桌面桥接以只读方式查询本机 `state_5.sqlite`，定位匹配会话的活动记录。它只检查开始跟踪后新追加的事件，利用活动摘要标题区分分析、检查、审阅等操作。标题可能有延迟或缺失，不能证明文件已被修改。
+- 收到权限请求后，Windows 辅助组件检查可见且可用的审批选项。它不会点击按钮或更改权限。同时存在多个待审批会话时，窗口级检查不能确定按钮具体属于哪个会话。
 
-备份 `~/.codex/config.toml`，检查是否已有 `[otel]` 或同名键。若没有，以下为本机 47653 端口的可选配置；更改后完全退出并重开 Codex。取消时移除本段并重启，不需要刷机或调整钩子信任。
+## 可选：识别 Codex 内置网页搜索
+
+普通网页检索工具可由钩子识别。对于没有工具调用事件的内置搜索，桥接还可在同一端口通过 `/v1/logs` 接收 OTLP/HTTP JSON 事件，仅对匹配会话的普通 `THINKING` 状态补充 `WEBSEARCHING`。同批事件中已结束的搜索不会补播。
+
+> **请注意数据范围。** 这项配置可能影响共用该配置的所有 Codex 客户端。即使关闭下列内容记录，导出数据仍可能包含命令参数、账号或模型等元数据。回环端口不提供身份认证。仅在信任本机、确认端口由桥接程序占用并接受这一数据范围时启用。请勿将数据发送至远程地址，也不要覆盖已有的遥测配置。
+
+以下为本项目的可选示例，并非通用默认值。请核对本机 Codex 版本支持的配置项，备份 `~/.codex/config.toml`，检查是否已有 `[otel]` 或重复键，再决定是否添加。端口必须与桥接一致。
 
 ```toml
 [otel]
@@ -20,14 +28,14 @@ tool_result = { max_bytes = 0 }
 exporter = { otlp-http = { endpoint = "http://127.0.0.1:47653/v1/logs", protocol = "json", headers = {} } }
 ```
 
-### 直接实时任务流（独立可选方案）
+修改后请完全退出并重新打开 Codex。若需停用，请仅移除自己添加的配置或恢复备份，再重启应用。桥接不会保存原始遥测请求，也不会将其发送给机器人。
 
-有实时事件流时，可选用 `plugins/stackchan-codex/hooks/stream.py`。它读取标准输入中的实时 JSONL，只发送固定状态；输入结束即退出，不会自动接管桌面应用。桥接已运行时，CLI 的一次性用法如下（不将命令结果打印回终端）：
+## 可选：读取实时 JSONL 事件流
+
+`plugins/stackchan-codex/hooks/stream.py` 从标准输入读取实时事件，输入结束后退出。它不会接管已打开的桌面会话。以下命令会发起**新的 CLI 任务**，并把该任务的 JSONL 输出交给本机脚本。请在仓库或 Codex 包根目录运行，确保桥接已启动且 `python` 可用。
 
 ```powershell
-$py = "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
-codex exec --json "列出当前目录的文件" | & $py -B plugins/stackchan-codex/hooks/stream.py
+codex exec --json "List files in the current directory." | python -B plugins/stackchan-codex/hooks/stream.py
 ```
 
-接入 App Server 时由已有客户端转发 `item/started`、`item/completed`、`turn/started` 和 `turn/completed` 通知，不能用另一台独立 App Server 代替原会话。只有完成通知的活动不补播。
-
+使用 App Server 时，可由已连接的客户端转发 `turn/started`、`item/started`、`item/completed` 和 `turn/completed`。有明确开始事件时，回复和搜索可分别显示 `RESPONDING` 和 `WEBSEARCHING`。仅有完成事件时不会回放已结束的动作。

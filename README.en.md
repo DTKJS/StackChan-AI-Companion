@@ -1,0 +1,59 @@
+# StackChan AI Companion
+
+[简体中文](README.md) · **English**　|　[Download the bilingual suite](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.15/StackChan-Suite-2026.12.15-zh-en.zip) · [Release notes](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.15) · [Connection guide](CONNECTION.en.md)
+
+See what Codex and DeepSeek Harness (DSH) are doing on your M5Stack StackChan. Your robot puts on glasses when an assistant reads a file, raises a magnifying glass during a search, and shows a test tube while tests run. Install either plugin or share one robot between both assistants.
+
+![A blink between running, thinking, reading, and coding](firmware/preview/blink-30fps.gif)
+
+## Installation
+
+1. **Check your hardware.** This project targets the M5Stack StackChan K151 (CoreS3, ESP32-S3, 16 MiB flash) and Windows x64. Skip flashing if your robot already runs this Neon Bluetooth build. Updating a desktop plugin alone does not require a firmware update.
+2. **Choose your plugins.** Download the suite or individual components from the release page. If you are installing from a checkout, you do not need the plugin ZIPs. Use the directories in the table below.
+3. **Set up the connection.** USB serial is the default. For Bluetooth Low Energy (BLE), pair `StackChan Status` in Windows, then follow the [connection guide](CONNECTION.en.md) to select Bluetooth only or automatic switching.
+4. **Check the display.** Ask an assistant to read a file and then run a test. Look for the assistant’s name and the corresponding activity. Switching windows alone does not change the display.
+
+| Component | Version and guide | From the repository | From a component ZIP |
+|---|---|---|---|
+| Codex | [0.3.0 · Installation](CODEX.en.md) | Repository root | Extracted folder containing `.agents/` |
+| DeepSeek Harness | [0.5.0 · Installation](DSH.en.md) | `dsh-plugin/` | `stackchan-status/` |
+| K151 firmware | [Neon BLE + HUD · 2026.12.15](firmware/README.en.md) | `firmware/` | Extracted folder containing `images/` |
+
+> **Back up your robot before flashing.** A full flash overwrites firmware, settings, and Bluetooth bonds. The application and additional animation frames have run on a K151. The assembled full image has passed offline checks but has not been flashed to a device as a single image. Read the [firmware guide](firmware/README.en.md) before proceeding.
+
+## Connections and automatic switching
+
+| Connection mode | `transport` | Behavior |
+|---|---|---|
+| USB only (default) | `serial` | Uses a USB data cable. The bridge does not send updates over Bluetooth. |
+| Bluetooth only | `ble` | Uses a paired BLE device. Requires `bleAddress`. |
+| Automatic | `auto` | Prefers USB, tries the paired BLE device when the serial port is unavailable, and switches back when USB recovers. Requires `bleAddress`. |
+
+Both plugins use one local bridge. Once you configure on-demand startup, opening either desktop app starts the bridge. It normally exits about three seconds after both apps have quit. Minimizing an app to the system tray does not count as quitting.
+
+When both assistants are active, requests for user input take priority over ongoing work. Ongoing work takes priority over completion and error notifications. Ties go to the assistant with the most recent update. The robot indicates an approval request but cannot approve it.
+
+## 24 expressions
+
+![The 24 Neon expressions, grouped by basic state, detailed activity, and device state](firmware/preview/firmware-preview.png)
+
+| Category | Display states |
+|---|---|
+| 10 basic states | `IDLE` · `THINKING` · `READING` · `SEARCHING` · `CODING` · `RUNNING` · `WAITING` · `DONE` · `ERROR` · `OTHER` |
+| 10 detailed activities | `PLANNING` · `WEBSEARCHING` · `ANALYZING` · `REVIEWING` · `CHECKING` · `TESTING` · `DEBUGGING` · `BUILDING` · `RESPONDING` · `COMPACTING` |
+| 4 device states | `BOOT` · `OFFLINE` · `SLEEP` · `WAKING` |
+
+Animations target 30 FPS. Most expressions transition with a blink lasting about 240 ms. Lights, sounds, and head movements also signal changes in activity.
+
+Expressions follow events rather than cycling on a timer. DSH 0.5.0 does not report analysis, review, or checking as separate activities. Built-in web search and response streaming in Codex may require [optional event sources](OPTIONAL-EVENTS.en.md). If a specific activity cannot be identified, the basic state remains visible.
+
+## Data and privacy
+
+Plugins send the source, a SHA-256 hash of the session ID, a state, and an optional fixed label to `127.0.0.1:47653/event` on your computer. The bridge forwards the selected state to the robot, not raw commands or conversations. In desktop mode it can read new activity titles for matching sessions locally and detect visible approval controls. Optional telemetry includes more data; read the [privacy notes](OPTIONAL-EVENTS.en.md) before enabling it.
+
+## Development and verification
+
+- [Checksums and offline tests](DEVELOPMENT.en.md) · [Firmware build](firmware/README.en.md) · [Release notes](RELEASE-NOTES.en.md)
+- [State codes](bridge/events.py) · [Expression mapping](firmware/StackChanStatus/neon_state.h) · [Third-party notices](firmware/licenses/README.en.md)
+
+This community project is not an official product of the device manufacturer or AI platforms. No open-source license has been selected for the project.

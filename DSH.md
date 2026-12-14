@@ -1,90 +1,73 @@
-# StackChan Status · DeepSeek Harness 插件
+# DeepSeek Harness 插件安装指南
 
-版本 0.5.0（2026-12-15）
+**简体中文** · [English](DSH.en.md)　|　[USB 与蓝牙配置](CONNECTION.md)
 
-把 DeepSeek Harness（DSH）的会话状态实时显示在 M5Stack StackChan（K151 / CoreS3）上：屏幕表情、底座灯、舵机动作跟随当前工作状态。只走本机回环和 USB/蓝牙，不发送对话正文、提示词或工具参数。
+`stackchan-status` 0.5.0 将 DeepSeek Harness（DSH）的会话状态显示在 StackChan K151 上。可独立使用，无需安装 Codex。以下步骤适用于 Windows x64 的 DSH Desktop，原插件的验证环境为 DSH 0.2.2-rc.1。
 
-## 包内文件
+## 1. 选择插件目录
 
-- `stackchan-status/` —— 要安装的插件目录，含 `package.json`、`index.mjs`（主程序）、`client.js`（设置页）、`bridge/`（Python 桥接）
-- `README.md` —— 本说明
+| 安装来源 | 在 DSH Desktop 中选择的目录 |
+|---|---|
+| 仓库源码 | `dsh-plugin/` |
+| 独立包或完整套件中的 DSH 压缩包 | 解压后的 `stackchan-status/` |
 
-## 环境要求
+请选择直接包含 `package.json`、`index.mjs`、`client.js` 和 `bridge/` 的目录，不要选择 ZIP 文件或上一级目录。请将插件放在固定位置。
 
-- Windows 10/11；DSH Desktop（本插件在 DSH 0.2.2-rc.1 上验证过）
-- StackChan K151 机器人，已刷好配套状态固件（Neon 30 FPS 版本；固件不在本包内）
-- 机器人通过 USB 连电脑（会枚举出一个 COM 口；USB 数据线直连，别用只充电的线）
-- Python 3.9+（开发环境 3.12）：
-  - 必需：`pyserial`，见 `stackchan-status/bridge/requirements.txt`
-  - 可选（蓝牙回退）：`bleak`，见 `requirements-ble.txt`；需要 Python 3.11+
+## 2. 准备 Python 和配置文件
 
-## 安装
+**仅使用 DSH：** 推荐 Python 3.12 x64。在上一步选定的插件目录中打开 PowerShell。请将示例路径替换为本机 `python.exe` 的完整路径。
 
-1. 把 `stackchan-status` 整个文件夹放到一个固定位置，之后不要删。例如 `D:\stackchan\stackchan-status`。
-2. 用 DSH 的「插件管理」安装这个本地插件目录：在「包名或地址」中填 `stackchan-status` 文件夹的绝对路径（含 `package.json` 的那一层），例如 `D:/stackchan/stackchan-status`；装好后启用 `stackchan-status`。
-   命令行方式（Web profile）：
+```powershell
+$py = 'C:/Python312/python.exe'
+& $py -V
+& $py -m pip install -r bridge/requirements.txt
+```
 
-   ```powershell
-   dsh plugin --profile web add "file:D:/stackchan/stackchan-status" --offline --ignore-scripts
-   ```
+使用仅蓝牙模式或自动切换模式时，还需安装以下依赖（Python 3.11 或更高版本）：
 
-3. 给插件会用的 Python 安装依赖：
+```powershell
+& $py -m pip install -r bridge/requirements-ble.txt
+```
 
-   ```powershell
-   C:\Python312\python.exe -m pip install -r D:\stackchan\stackchan-status\bridge\requirements.txt
-   ```
-
-   要用蓝牙再加 `-r D:\stackchan\stackchan-status\bridge\requirements-ble.txt`。
-4. 完全退出并重新打开 DSH。插件会自动拉起桥接（默认端口 47653），并在本机生成日志 `%USERPROFILE%\.dsh\stackchan-plugin.log`。
-
-## 配置
-
-DSH 设置里打开 **StackChan Status** 页面：串口（自动检测或手填）、桥接端口（默认 47653）、Python 路径、随 DSH 启动、保存并重启桥接 / 重启桥接 / 跑一遍自检。
-
-更完整的选项在 `%USERPROFILE%\.dsh\stackchan-status.json`（UTF-8，**不要带 BOM**；写 BOM 会让插件读配置失败）：
+请按[连接指南](CONNECTION.md)创建或更新 `%USERPROFILE%\.dsh\stackchan-status.json`。建议明确填写 `pythonPath`，以便插件通过 `--desktop` 启动桥接。仅使用 USB 的配置示例：
 
 ```json
 {
-  "comPort": "COM3",
+  "pythonPath": "C:/Python312/python.exe",
+  "comPort": "COM7",
   "transport": "serial",
   "bridgePort": 47653,
-  "autoStartBridge": true,
-  "pythonPath": "C:/Python312/python.exe",
-  "bleAddress": ""
+  "autoStartBridge": true
 }
 ```
 
-| 键 | 说明 |
+**同时使用 Codex：** 如果已按 Codex 指南安装依赖，不必重复安装。请将 `pythonPath` 指向同一解释器，将 `workspacePath` 指向包含 `bridge/` 和 `.build/` 的仓库根目录或 Codex 独立包根目录。不要将其指向 `plugins/stackchan-codex/`。
+
+## 3. 在 DSH Desktop 中启用
+
+1. 打开“插件管理”，在“包名或地址”中填写第 1 步所选目录的绝对路径，安装并启用 `stackchan-status`。仅在 Web 版中安装插件不会在桌面版中启用它。
+2. 完全退出并重新打开 DSH。启用 `autoStartBridge` 后，插件会在 DSH 启动时检查本机端口，必要时启动桥接。它不会在 Windows 开机时独立运行。
+3. 在设置中打开 **StackChan Status**。可以检测并选择 USB 串口、设置桥接端口和 Python 路径，以及启用或关闭随 DSH 启动桥接的选项。
+4. `transport`、`bleAddress` 和 `workspacePath` 请在 JSON 文件中修改。设置页没有这些输入框。修改后请完全退出两款应用，再重新打开所需应用。若桥接由 Codex 启动，DSH 的重启按钮不会终止该进程。
+
+## 4. 验证状态显示
+
+在设置页运行自检可以验证显示链路。自检会暂时显示一组样例状态，不能验证真实任务的分类。请再让 DSH 读取文件、检索代码、编辑文件或运行测试。
+
+| DSH 活动 | 预期状态 |
 |---|---|
-| `comPort` | 机器人的 COM 口 |
-| `transport` | `serial`（USB 串口，默认）、`auto`（优先 USB，掉线走已配对蓝牙）、`ble`（仅蓝牙）、`midi`（合并 USB-MIDI 固件） |
-| `bridgePort` | 本机回环端口，默认 47653 |
-| `autoStartBridge` | DSH 启动时自动拉起桥接 |
-| `pythonPath` | **建议填** `python.exe` 的实际路径；不填时插件会找本机 Codex 运行时、PATH 上的 python，或退回 PowerShell 启动脚本 |
-| `bleAddress` | 蓝牙地址（机器人状态页 `BT:` 后那串），`transport` 为 `auto` 或 `ble` 时使用 |
-| `workspacePath` | 可选；一般不用填 |
+| 读取文件、获取网页内容 | `READING` |
+| 搜索本地代码、搜索网页 | `SEARCHING`、`WEBSEARCHING` |
+| 修改文件、执行一般命令 | `CODING`、`RUNNING` |
+| 运行测试、构建、调试 | `TESTING`、`BUILDING`、`DEBUGGING` |
+| 制订计划、输出回答、压缩上下文 | `PLANNING`、`RESPONDING`、`COMPACTING` |
+| 等待审批或回答交互式问题 | `WAITING` |
 
-> 注意：DSH 设置页目前**不会写回 `transport` 和 `bleAddress`**。这两项请直接改上面的 JSON，然后重启桥接或重开 DSH。设置页保存的其他字段会覆盖 JSON 里的对应值。
-> 也可以用环境变量覆盖同名项：`STACKCHAN_COM_PORT`、`STACKCHAN_TRANSPORT`、`STACKCHAN_BRIDGE_PORT`、`STACKCHAN_AUTOSTART`、`STACKCHAN_PYTHON`、`STACKCHAN_WORKSPACE`、`STACKCHAN_BLE_ADDRESS`。
+插件按 DSH 事件和命令特征分类。`never` 审批策略下的审批记录、单独的 `blocked` 结束原因及耗时操作不会直接触发等待表情。DSH 0.5.0 暂不单独报告 `ANALYZING`、`REVIEWING` 或 `CHECKING`。
 
-首次使用建议先确认 `pythonPath` 指向的 Python 已执行第 3 步的 `pip install`，否则桥接会因为缺少 `pyserial` 启动失败。
+## 排查与卸载
 
-## 状态对应（0.5.0）
-
-- 基础状态（不带标签）：IDLE / THINKING / READING / SEARCHING / CODING / RUNNING / WAITING / DONE / ERROR / OTHER
-- 细分标签（仅在宿主给出真实信号时发送）：WEBSEARCHING、TESTING、BUILDING、DEBUGGING、PLANNING、RESPONDING、COMPACTING
-- `ANALYZING` / `REVIEWING` / `CHECKING` 当前 DSH 没有对应信号，暂时不会出现。
-
-细分标签是固件里的固定名称，不是工具名；基础状态也不再带工具名。基础 10 状态兼容旧固件；10 个细分标签需要 Neon 30 FPS 固件。
-
-## 排查
-
-- 日志：`%USERPROFILE%\.dsh\stackchan-plugin.log`
-- 设置页点「跑一遍自检」验证显示链路；点「重启桥接」
-- 机器人没反应：确认选对 COM 口、该端口没被串口监视器或 M5Burner 占用、`pyserial` 已安装
-- 蓝牙：固件必须是带蓝牙的版本；Windows 里先手动配对机器人；`transport` 设 `auto` 或 `ble`，`bleAddress` 填机器人状态页的 `BT:` 地址
-- 卸载：在 DSH 插件管理里移除 `stackchan-status` 即可；磁盘上的文件可自行保留或删除
-
-## 版本
-
-0.5.0。更新内容：按真实工具/命令/宿主事件识别细分动作（不再用工具名当标签，不再无条件把 `blocked` 当等待），并发调用各自保留标签并在结束时恢复；使用固定大写标签。协议与固件的其余部分不变。
+- **桥接未运行**：检查 `pythonPath`、已安装的依赖和 `autoStartBridge`。如未显式指定可用解释器，备用 PowerShell 启动脚本可能只使用 USB 串口，且不随桌面应用退出。
+- **桥接可访问但机器人无响应**：核对 `USB LIVE` 或 `BLE LIVE`、串口占用、蓝牙配对及地址。诊断日志位于 `%USERPROFILE%\.dsh\stackchan-plugin.log`，分享前请移除本机路径和设备信息。
+- **设置与预期不符**：检查 `STACKCHAN_COM_PORT`、`STACKCHAN_BRIDGE_PORT`、`STACKCHAN_TRANSPORT`、`STACKCHAN_BLE_ADDRESS`、`STACKCHAN_AUTOSTART`、`STACKCHAN_PYTHON` 和 `STACKCHAN_WORKSPACE` 环境变量。
+- **卸载**：在 DSH Desktop 插件管理中移除 `stackchan-status`。若 Codex 仍使用桥接，请保留共享配置和依赖。

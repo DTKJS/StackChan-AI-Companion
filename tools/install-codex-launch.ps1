@@ -26,7 +26,7 @@ $log = 'Microsoft-Windows-AppModel-Runtime/Admin'
 $xpath = "*[System[EventID=201] and EventData[Data[@Name='ApplicationName']='OpenAI.Codex_2p2nqsd0c76g0!App']]"
 if (!(Get-WinEvent -ListLog $log).IsEnabled) { throw 'AppModel log not enabled.' }
 $task = $svc.NewTask(0)
-$task.RegistrationInfo.Description = 'Start the StackChan USB bridge on Codex desktop launch only. The bridge exits when both Codex and DSH exit.'
+$task.RegistrationInfo.Description = 'Start the StackChan USB and Bluetooth bridge when the Codex desktop app opens. The bridge exits when both Codex and DSH quit.'
 $task.Principal.UserId = $user
 $task.Principal.LogonType = 3  # interactive token
 $task.Principal.RunLevel = 0  # normal user

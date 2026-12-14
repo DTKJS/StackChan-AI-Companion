@@ -5,8 +5,8 @@
   "hooks": "./hooks/hooks.json",
   "interface": {
     "displayName": "StackChan Codex Status",
-    "shortDescription": "Show Codex phases on a StackChan",
-    "longDescription": "A local-only lifecycle hook that sends hashed session IDs and coarse activity labels to a loopback StackChan bridge.",
+    "shortDescription": "Display Codex activity on StackChan",
+    "longDescription": "Send activity states and hashed session IDs to a local bridge that connects to StackChan over USB or Bluetooth LE.",
     "developerName": "Local workspace",
     "category": "Productivity",
     "capabilities": [

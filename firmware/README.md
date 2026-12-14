@@ -1,68 +1,98 @@
-# StackChan Neon · K151 固件 | 2026.12.15
+# StackChan K151 固件指南
 
-**仅适用于本项目的 M5Stack StackChan K151（CoreS3 / ESP32-S3、16 MiB Flash、匹配的底座及舵机）。** 不是通用 CoreS3 固件。已有同版的机器人无需重刷。Windows 上的插件、串口与蓝牙配置在电脑端完成。
+**简体中文** · [English](README.en.md)　|　Neon BLE + HUD · 2026.12.15
 
-![24 种状态的设计预览](preview/firmware-preview.png)
+**请核对硬件。** 本固件仅适用于 M5Stack StackChan K151（CoreS3、ESP32-S3、16 MiB Flash），需要匹配的底座和舵机。它不是通用 CoreS3 固件。若已使用本版固件，或仅更新电脑端插件，无需重新刷写。
 
-24 种表情，目标 30 FPS，常规状态间眨眼过渡约 240 ms；紧急提示可打断过渡。支持 USB 串口和已配对的 BLE，状态栏包含电量滤波、五格电量和连接图标。固件保留头部动作、灯光、声音和触摸状态页。识别到 AXP2101 时设置 4.0 V 充电上限，电量不一定显示为 100%。
+![Neon 系列 24 种表情预览](preview/firmware-preview.png)
 
-## 选一种写入方式，不要两种都执行
+本版支持 USB 串口和低功耗蓝牙（BLE）。动画目标帧率为 30 FPS，常规切换使用约 240 毫秒的眨眼过渡。状态栏显示连接方式和经过平滑处理的五格电量。触摸、头部动作、灯光和提示音均由设备控制。检测到 AXP2101 电源管理芯片时，固件会将充电电压上限设为 4.0 V，电量读数可能不会达到 100%。
 
-- **新装或切换分区布局**：用 `images/StackChan-K151-Neon-full.bin`，起始地址 `0x000000`，长度 16,777,216 字节。**整片覆盖**，包括旧固件、配置、原动画与蓝牙绑定。不是出厂镜像。刷后需要重新配对。
-- **升级已有同分区的 K151**：确认设备分区表与本包 `partitions.bin` 一致，且正在从 `ota_0` 启动。写应用 `0x020000` 和补充帧 `0x9F0000`，不改 NVS 或分区表。若已经使用本包同一份补充帧，可只写应用。不要对未知布局做局部更新。
-- **只有 USB 插件需要升级，或不确定硬件型号时**：不要写入。禁止用 Arduino 默认 `merged.bin` 或默认的 `0x10000` 应用地址。本版 `ota_0` 从 `0x20000` 开始。
+## 1. 选择刷写方式
 
-### 写入前
+| 方式 | 适用情况 | 对已有数据的影响 |
+|---|---|---|
+| A · 整片写入 | 首次安装本固件，或需切换到本项目的分区布局 | **覆盖原固件、配置、动画和蓝牙配对信息。** 之后需要重新配对。 |
+| B · 局部升级 | 当前分区表与 `images/partitions.bin` 一致，且确认从 `ota_0` 启动 | 仅写入主程序和动画补充帧，保留分区表和 NVS 中的配对信息。 |
 
-先校验随包 `SHA256SUMS.txt`。备份原固件和配置，确认备份可恢复、供电稳定、舵机有活动空间。关闭两个桌面应用、串口监视器和其他占用串口的工具，用 USB 数据线连接。确认芯片、Flash 容量、串口及设备安全设置；不适用于启用了安全启动或 Flash 加密的设备。以下命令按本项目用过的 esptool 5.1.0 编写，需在含 `images/` 的目录中运行。请将 `COM7` 改为本机实际端口。不要上传备份。
+**两种方式只选一种。** 硬件型号或安全设置不明时请停止操作。不适用于已启用安全启动或 Flash 加密的设备。请勿使用 Arduino 默认的 `merged.bin` 或默认应用地址 `0x10000`。本项目的应用地址为 `0x20000`。
+
+主程序和补充帧已在 K151 上运行。**本次组装的 16 MiB 整片镜像已通过离线校验，尚未单独进行整片刷写测试。** 镜像由引导程序、分区表、OTA 启动记录、主程序和补充帧组装而成，不含个人设备数据或旧版 GBZ1 图集，也不是出厂恢复镜像。
+
+## 2. 核对设备并备份
+
+在含 `images/` 的目录中打开 PowerShell。请先根据 `SHA256SUMS.txt` 核对文件，然后关闭两款桌面应用、串口监视器及其他占用串口的程序。使用 USB 数据线，确保供电稳定，并为头部动作留出空间。蓝牙仅用于传输状态，不用于刷写固件。
+
+下列示例使用 esptool 5.1.0。请将 `COM7` 改为实际串口号。
 
 ```powershell
 python -m pip install esptool==5.1.0
 $port = 'COM7'
 python -m esptool --chip esp32s3 --port $port flash-id
-# 先确认 16 MiB，备份到新的私有路径，不要覆盖旧备份
-$backup = Join-Path $HOME ("K151-private-" + (Get-Date -Format yyyyMMdd-HHmmss) + '.bin')
-python -m esptool --chip esp32s3 --port $port read-flash 0 0x1000000 $backup
-if ($LASTEXITCODE -ne 0 -or (Get-Item $backup).Length -ne 16777216) { throw 'Backup failed' }
-Get-FileHash $backup -Algorithm SHA256
 ```
 
-**A · 首次安装，覆盖全部数据**（确认备份后再执行）：
+**请确认输出中的芯片为 ESP32-S3、Flash 容量为 16 MiB，再继续备份。** 在同一 PowerShell 窗口中运行：
+
+```powershell
+$backup = Join-Path $HOME ("K151-private-" + (Get-Date -Format yyyyMMdd-HHmmss) + '.bin')
+if (Test-Path -LiteralPath $backup) { throw 'Backup file already exists' }
+python -m esptool --chip esp32s3 --port $port read-flash 0 0x1000000 $backup
+if ($LASTEXITCODE -ne 0 -or (Get-Item -LiteralPath $backup).Length -ne 16777216) { throw 'Backup failed' }
+Get-FileHash -LiteralPath $backup -Algorithm SHA256
+```
+
+请妥善保存备份和校验值，确认备份可用于恢复后再写入。文件大小和哈希只能帮助核对文件，不能证明备份一定可恢复。请勿上传原机备份。
+
+## 3. 写入固件
+
+### A · 整片写入（覆盖全部数据）
+
+仅在已确认硬件兼容且已备份时执行。若选择局部升级，请跳过本节。
 
 ```powershell
 python -m esptool --chip esp32s3 --port $port --baud 460800 write-flash 0x0 images/StackChan-K151-Neon-full.bin
 ```
 
-**B · 同布局局部升级，保留配对**（不要与 A 连用）：
+### B · 局部升级（保留配对信息）
+
+仅在已确认从 `ota_0` 启动时使用。以下命令从本次备份中读取分区表进行比较，**不能判断当前启动分区**。若比较失败或无法确认启动分区，请勿执行写入命令。
 
 ```powershell
-# 对比备份内的分区表；还需确认当前设备从 ota_0 启动
 $b = [IO.File]::ReadAllBytes($backup)
 $t = [IO.File]::ReadAllBytes((Resolve-Path images/partitions.bin).Path)
 if ([Convert]::ToBase64String($b,0x8000,$t.Length) -cne [Convert]::ToBase64String($t)) { throw 'Partition mismatch' }
+```
+
+确认分区一致后，写入主程序和配套的动画补充帧：
+
+```powershell
 python -m esptool --chip esp32s3 --port $port --baud 460800 write-flash 0x20000 images/StackChanStatus.ino.bin 0x9F0000 images/neon-midpoints.bin
 ```
 
-等待写入校验成功后重启。失败时停止操作，确认端口、供电和备份；恢复只能使用这台设备自身的已验证备份。不要从 BLE 刷写。
+## 4. 验证结果
 
-## 验收与来源
+- 待工具报告写入校验成功并重启后，确认屏幕出现 Neon 表情。失败时请停止写入，检查供电、串口和备份。恢复时只使用这台设备自身的已验证备份。
+- 轻触屏幕打开状态页。连接成功时显示 `USB LIVE` 或 `BLE LIVE`。使用蓝牙时，在 Windows 添加 `StackChan Status`，按屏幕上的 `PAIR PIN` 完成配对，并将 `BT:` 地址填入电脑端配置。
+- 如需读取启动日志，请先关闭桥接以释放串口。预期显示 `BOOT BLE ready=1` 和 `BOOT Neon target=30 fps`。若回落到 15 FPS，请核对补充帧的地址 `0x9F0000` 及 CRC32 `178DD711`。
 
-1. 屏幕应显示 Neon 眼睛。未连接主机时可离线或休眠；轻触状态页查看 `BT:` 地址。Windows 添加 `StackChan Status`，按屏幕上的 `PAIR PIN` 完成配对。切勿公开地址或配对码。
-2. 启用电脑端桥接后，做一次读文件和运行测试。使用 `auto` 时拔掉 USB 应切换到 BLE，插回后 USB 优先。要单独查启动日志时，先关闭桥接释放串口。预期 `BOOT BLE ready=1`、`BOOT Neon target=30 fps`。若回落到 15 FPS，检查补充帧偏移与校验值。
-3. 本包应用来自已在 K151 上运行的 BLE + HUD 构建；补充帧为同一套已验证的 Neon 30 FPS 资源，CRC32 `178DD711`。**整片镜像是重新组装并离线校验的发布产物，未单独进行整片实机刷写测试。** 它从空白字节生成，含 bootloader、分区表、OTA 选择记录、应用、补充帧；无设备转储、NVS 数据或旧版 GBZ1 图集。Neon 构建不加载旧图集。
+## 5. 开发者：编译与镜像重建
 
-## 开发者：重建
+`StackChanStatus/` 包含草图、驱动头文件、音效、预生成的 `neon_data.h` 和 `partitions.csv`。无需重新生成 GIF。参考环境：Arduino CLI、Arduino-ESP32 3.3.6、M5GFX 0.3.0、M5Unified 0.3.0、M5StackChan 1.1.1、NimBLE-Arduino 2.6.0 及所需依赖。请在 Arduino 环境中安装这些组件。
 
-`StackChanStatus/` 含原始草图、驱动头文件、声音、预生成 `neon_data.h` 与 `partitions.csv`。不用重新生成 GIF。参考环境：Arduino CLI，Arduino-ESP32 3.3.6，M5GFX 0.3.0、M5Unified 0.3.0、M5StackChan 1.1.1、NimBLE-Arduino 2.6.0 及所需依赖。需将这些库装入本机 Arduino 环境。以下步骤不写设备：
+以下命令只编译，不连接设备：
 
 ```powershell
 arduino-cli compile --fqbn 'esp32:esp32:m5stack_cores3:USBMode=hwcdc,CDCOnBoot=cdc,EraseFlash=none' `
   --build-property 'build.partitions=stackchan_k151' --build-property 'upload.maximum_size=5177344' `
   --build-property 'compiler.cpp.extra_flags=-DSTACKCHAN_NEON -DSTACKCHAN_BLE' `
   --output-dir build StackChanStatus
-# 仅用随包已验证的组件重新生成整片文件，输出路径必须不存在
+```
+
+以下命令从 `images/` 中的**发布组件**重建整片镜像，不会使用刚编译的 `build/` 内容。请指定尚不存在的输出文件，核对两个 SHA-256 值是否一致。
+
+```powershell
 python build_image.py images rebuilt.bin
 Get-FileHash rebuilt.bin,images/StackChan-K151-Neon-full.bin
 ```
 
-`build_image.py` 默认读取指定目录中的发布组件，不会自动拿 `build/` 中的编译结果。要替换本地应用，另建工作副本，检查分区表、芯片、应用尺寸上限 `0x4F0000` 和资源匹配后再组装。各开发库的许可与声明见 `licenses/`。本包不为原工程代选开源许可证。
+若需换用自行编译的主程序，请另建组件副本并核对芯片、分区表、应用大小上限 `0x4F0000` 和配套动画数据。参阅[第三方组件声明](licenses/README.md)。

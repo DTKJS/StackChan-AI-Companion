@@ -1,69 +1,59 @@
-# StackChan Neon · Codex + DeepSeek Harness
+# StackChan AI Companion
 
-**Windows x64　·　M5Stack StackChan K151　·　USB / Bluetooth LE　·　2026.12.15**
+**简体中文** · [English](README.en.md)　|　[下载双语套件](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.15/StackChan-Suite-2026.12.15-zh-en.zip) · [版本说明](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.15) · [连接指南](CONNECTION.md)
 
-把一台桌面机器人变成两个编程助手共用的工作状态指示器。读取代码时戴上眼镜，搜索时举起放大镜，运行测试时显示试管。两端可以单独使用，也能同时工作。屏幕显示的是实际收到的任务事件，不是当前前台窗口，也不是定时轮播。
+让桌面的 M5Stack StackChan 显示 Codex 和 DeepSeek Harness（DSH）的工作状态。读文件时，机器人戴上眼镜；搜索时，它举起放大镜；运行测试时，屏幕上会出现试管。你可以只安装一款插件，也可以让两款助手共用一台机器人。
 
-![Neon 眨眼过渡预览](firmware/preview/blink-30fps.gif)
+![从运行到思考、读取和编程时的眨眼过渡](firmware/preview/blink-30fps.gif)
 
-## 从哪里开始
+## 安装指南
 
-| 组件 | 版本 | 说明 |
+1. **请核对硬件。** 本项目适用于 M5Stack StackChan K151（CoreS3、ESP32-S3、16 MiB Flash），电脑端面向 Windows x64。若机器人已安装本版 Neon 蓝牙固件，无需再次刷写。仅更新电脑插件也不需要刷写固件。
+2. **选择插件。** 从发布页下载完整套件或所需组件。使用仓库源码安装时，无需再下载插件压缩包。下表列出了两种安装方式对应的目录。
+3. **配置连接。** 默认使用 USB 串口。要使用蓝牙（BLE），请先在 Windows 中配对 `StackChan Status`，再按照[连接指南](CONNECTION.md)选择仅蓝牙模式或自动切换模式。
+4. **验证状态显示。** 请让助手读取文件，再运行一次测试。屏幕应显示对应的助手名称和活动。切换前台窗口不会改变机器人显示的状态。
+
+| 组件 | 版本与说明 | 从仓库安装 | 从独立包安装 |
+|---|---|---|---|
+| Codex | [0.3.0 · 安装指南](CODEX.md) | 仓库根目录 | 含 `.agents/` 的解压目录 |
+| DeepSeek Harness | [0.5.0 · 安装指南](DSH.md) | `dsh-plugin/` | `stackchan-status/` |
+| K151 固件 | [Neon BLE + HUD · 2026.12.15](firmware/README.md) | `firmware/` | 含 `images/` 的解压目录 |
+
+> **刷写前请备份。** 整片写入会覆盖原有固件、设置和蓝牙配对信息。主程序和动画补充帧已在 K151 上运行；重新组装的整片镜像已通过离线校验，尚未单独进行整片刷写测试。请先阅读[固件指南](firmware/README.md)。
+
+## 连接与自动切换
+
+| 连接模式 | `transport` | 工作方式 |
 |---|---|---|
-| 机器人 | Neon BLE + HUD · 2026.12.15 | [固件安装、局部升级与编译](firmware/README.md) |
-| Codex | `stackchan-codex` 0.3.0 | [本地市场、Hooks、按需启动与蓝牙](CODEX.md) |
-| DeepSeek Harness | `stackchan-status` 0.5.0 | [DSH Desktop 插件说明](DSH.md)；在此仓库中选择 `dsh-plugin/` 作为安装目录，替代独立包里的 `stackchan-status/` |
+| 仅 USB（默认） | `serial` | 通过 USB 数据线连接，不启用蓝牙传输。 |
+| 仅蓝牙 | `ble` | 通过已配对的低功耗蓝牙设备传输。需配置 `bleAddress`。 |
+| 自动切换 | `auto` | 优先使用 USB。串口不可用时尝试已配对的蓝牙设备，USB 恢复后切回。需配置 `bleAddress`。 |
 
-1. **先看硬件。** 只支持本文指定的 K151（ESP32-S3，16 MiB）。机器人已有同款 BLE + HUD 固件就跳过刷机。首次刷整片前务必备份，整片写入会覆盖旧固件、设置与蓝牙绑定。固件组件通过离线校验，新组装的整片文件尚未单独刷机验收。
-2. **选一端或两端。** Codex 从仓库根目录按 [CODEX.md](CODEX.md) 安装；DSH Desktop 选择含 `package.json` 的 `dsh-plugin/`。本仓库已展开两套源码，不需要先下载所有 ZIP。请保留 `.agents/`、`.build/codex_approval.dll` 和插件下的 `.codex-plugin/`。
-3. **先 USB，后蓝牙。** 电脑端默认共享 `%USERPROFILE%\.dsh\stackchan-status.json` 和 `127.0.0.1:47653`。填对 COM 口。无线模式在 Windows 配对 `StackChan Status` 后配置 `transport: auto` 和真实 `bleAddress`。双端共用时将 `workspacePath` 指向仓库根目录，`pythonPath` 指向安装了依赖的 Python；两套应用完全退出再重开。
-4. **实际试一次。** 先读文件，再测试或构建；双端同时运行时，优先显示需要人工处理的事项，再显示工作，最后显示终态。同级按最近活动切换。桌面版按需启停配置成功后，最后一个应用真正退出约 3 秒，桥接随之退出。
+两款插件共用一个本地桥接程序。配置按需启动后，打开任一桌面应用即可启动桥接；两款应用都完全退出后，桥接通常会在约 3 秒后关闭。最小化到系统托盘不等于退出。
 
-## 机器人会显示什么
+同时使用两款助手时，需要用户处理的请求优先于进行中的工作，工作又优先于完成或错误提示。同一优先级下，显示最近更新的助手。机器人仅提示审批请求，不会执行批准操作。
 
-![24 种表情一览](firmware/preview/firmware-preview.png)
+## 24 种表情
 
-| 类型 | 动作 |
+![Neon 系列 24 种表情，按基础状态、细分活动和设备状态排列](firmware/preview/firmware-preview.png)
+
+| 类型 | 屏幕状态 |
 |---|---|
-| 10 个基础状态 | `IDLE` · `THINKING` · `READING` · `SEARCHING` · `CODING` · `RUNNING` · `WAITING` · `DONE` · `ERROR` · `OTHER` |
-| 10 个细分表情 | `PLANNING` · `WEBSEARCHING` · `ANALYZING` · `REVIEWING` · `CHECKING` · `TESTING` · `DEBUGGING` · `BUILDING` · `RESPONDING` · `COMPACTING` |
-| 4 个设备状态 | `BOOT` · `OFFLINE` · `SLEEP` · `WAKING` |
+| 10 种基础状态 | `IDLE` · `THINKING` · `READING` · `SEARCHING` · `CODING` · `RUNNING` · `WAITING` · `DONE` · `ERROR` · `OTHER` |
+| 10 种细分活动 | `PLANNING` · `WEBSEARCHING` · `ANALYZING` · `REVIEWING` · `CHECKING` · `TESTING` · `DEBUGGING` · `BUILDING` · `RESPONDING` · `COMPACTING` |
+| 4 种设备状态 | `BOOT` · `OFFLINE` · `SLEEP` · `WAKING` |
 
-目标 30 FPS，普通切换约 240 ms，支持状态灯、声音与头部动作。表情数量不代表每个宿主都会产生全部事件。DSH 0.5.0 目前没有独立的分析、审阅、检查信号；Codex 原生搜索和回复阶段可能需要可选事件源。没有可靠信号时保留基础表情。
+动画目标帧率为 30 FPS，常规表情通过约 240 毫秒的眨眼动作切换。机器人还会通过灯光、声音和头部动作提示状态变化。
 
-## 工作原理
+表情由实际事件触发，不会定时轮播。DSH 0.5.0 暂不区分分析、审阅和检查这三种活动；Codex 的内置网页搜索和回复阶段可能需要[可选事件源](OPTIONAL-EVENTS.md)。无法判断具体活动时，屏幕会保留基础状态。
 
-```text
-Codex Hooks ─┐                               ┌─ USB 串口（优先）
-             ├─ 本机 /event → Python 共享桥接 ┤                    → K151
-DSH 事件 ────┘                               └─ 已配对的 BLE
-```
+## 数据与隐私
 
-插件只传来源、会话哈希、状态和固定短标签。桌面桥接可在本机读取匹配的活动标题、核实可见审批控件，绝不代替用户批准。查看 [隐私与可选事件](OPTIONAL-EVENTS.md)。不要把配置、配对码、日志、会话文件或原机 Flash 备份提交到仓库。
+插件向本机 `127.0.0.1:47653/event` 发送来源、会话 ID 的 SHA-256 哈希、状态和可选的固定标签。桥接程序将选中的状态发送给机器人，不将原始命令或对话正文发送给设备。桌面模式可在本机读取匹配会话的新活动标题，并检测可见的审批控件。可选的遥测输入涉及更多数据，启用前请阅读[隐私说明](OPTIONAL-EVENTS.md)。
 
-开发入口：`bridge/events.py` 定义 `SC 0` 至 `SC 9`，`firmware/StackChanStatus/neon_state.h` 定义细分表情匹配。例：`running + TESTING` 由桥接转成 `SC 5 TESTING`（DSH）或 `SC 5 CODEX TESTING`（Codex），以 LF 结尾。两个插件使用同一份协议，不需要分别刷固件。
+## 开发与验证
 
-## 校验与测试
+- [文件校验与离线测试](DEVELOPMENT.md) · [固件构建](firmware/README.md) · [版本说明](RELEASE-NOTES.md)
+- [状态编码](bridge/events.py) · [表情映射](firmware/StackChanStatus/neon_state.h) · [第三方组件声明](firmware/licenses/README.md)
 
-`SHA256SUMS.txt` 是发布时的文件摘要，不是数字签名。修改前，可在根目录用 PowerShell 核对：
-
-```powershell
-Get-Content SHA256SUMS.txt | ForEach-Object {
-  $hash, $file = $_ -split '  ', 2
-  if (!(Test-Path -LiteralPath $file -PathType Leaf) -or (Get-FileHash -LiteralPath $file).Hash -ne $hash) { throw $file }
-}
-```
-
-本机回归测试（Python 3.12、Node.js、MinGW-w64；使用模拟串口与 BLE，不刷机）：
-
-```powershell
-python -B -X utf8 -m unittest discover -s tests -p 'test_*.py'
-node --test tests/dsh.test.mjs
-# C++ 协议、表情、蓝牙帧、电量显示测试
-foreach ($t in 'protocol_test','neon_state_test','ble_frame_test','status_hud_test') {
-  g++ -std=c++17 "tests/$t.cpp" -o ".build/$t.exe"
-  if ($LASTEXITCODE) { throw $t }; & ".build/$t.exe"; if ($LASTEXITCODE) { throw $t }
-}
-```
-
-这是面向指定硬件和桌面环境的社区项目，不是设备厂商或 AI 平台的官方发布。随包第三方声明见 `firmware/licenses/`；项目本身未指定开源许可证。
+本项目由社区维护，并非设备厂商或 AI 平台的官方产品。项目尚未指定开源许可证。
