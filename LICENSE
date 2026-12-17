@@ -1,0 +1,68 @@
+StackChan AI Companion Non-Commercial License 1.0
+
+Copyright (c) 2026 DTKJS
+Project: https://github.com/DTKJS/StackChan-AI-Companion
+Chinese translation: LICENSE.zh-CN.md
+
+1. Scope
+
+"Materials" means the parts of StackChan AI Companion that DTKJS has the
+right to license under these terms. They include source code, firmware,
+desktop plugins, the local bridge, documentation, sound effects, and
+animation assets (including all 24 Neon expressions). These terms apply
+whether you use the Materials together or separately.
+
+2. What you may do
+
+Subject to these terms, DTKJS grants everyone a worldwide, non-exclusive,
+royalty-free license to use, copy, study, compile, install, run, modify,
+adapt, display, perform, and redistribute the Materials, in whole or in
+part, for non-commercial purposes only.
+
+For example, you may flash your own robot, reuse or edit an expression,
+connect another assistant, or share a modified version for free. You do
+not need to ask for individual permission for uses covered by this license.
+
+3. Non-commercial use only
+
+You may not use the Materials or adaptations of them to obtain commercial
+advantage or monetary compensation, or include them in a commercial
+product or service. For example, you may not:
+
+- sell or rent copies of the firmware, plugins, animations, or other
+  Materials, including modified versions;
+- sell devices with the Materials preinstalled or bundle them with a
+  commercial product, even if the Materials are not priced separately;
+- charge for flashing, installing, or deploying the Materials, or offer
+  their functionality as a paid service.
+
+4. Sharing copies or adaptations
+
+If you distribute any Materials, with or without changes, you must:
+
+- share them free of charge under this same license, including your
+  adaptations of the Materials;
+- retain existing copyright and attribution notices, credit DTKJS, and
+  include the project URL above and a copy of this license;
+- clearly identify any changes you made.
+
+You may place these notices and the license in accompanying documentation
+for firmware or individual assets. Private changes need not be published.
+The same-license requirement does not extend to independent works merely
+distributed alongside the Materials.
+
+5. Third-party rights and exceptions
+
+Third-party components and separately licensed content remain subject to
+their own licenses. This license does not override those terms or limit
+rights they grant, including rights to modify, replace, or debug libraries
+in a firmware image. See firmware/licenses/README.en.md for notices.
+Nothing here restricts uses independently permitted by applicable law.
+
+6. Warranty and liability
+
+To the extent permitted by applicable law, the Materials are provided
+"as is", without warranty of any kind, and DTKJS is not liable for damages
+arising from their use. Rights not expressly granted are reserved.
+
+The English text governs if the Chinese translation differs.

@@ -1,6 +1,6 @@
 # StackChan AI Companion
 
-[简体中文](README.md) · **English**　|　[Download the bilingual suite](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.15/StackChan-Suite-2026.12.15-zh-en.zip) · [Release notes](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.15) · [Connection guide](CONNECTION.en.md)
+[简体中文](README.md) · **English**　|　[Download the bilingual suite](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.15/StackChan-Suite-2026.12.15-zh-en.zip) · [Release notes](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.15) · [Connection guide](CONNECTION.en.md) · [Non-commercial license](LICENSE)
 
 See what Codex and DeepSeek Harness (DSH) are doing on your M5Stack StackChan. Your robot puts on glasses when an assistant reads a file, raises a magnifying glass during a search, and shows a test tube while tests run. Install either plugin or share one robot between both assistants.
 
@@ -56,6 +56,17 @@ Plugins send the source, a SHA-256 hash of the session ID, a state, and an optio
 - [Checksums and offline tests](DEVELOPMENT.en.md) · [Firmware build](firmware/README.en.md) · [Release notes](RELEASE-NOTES.en.md)
 - [State codes](bridge/events.py) · [Expression mapping](firmware/StackChanStatus/neon_state.h) · [Third-party notices](firmware/licenses/README.en.md)
 
+## Non-commercial license
+
+Make StackChan your own. Use any of the **24 Neon expressions** as they are, change the animations or code, or connect another assistant. **Non-commercial use is free.** You don't need to ask for permission or publish private changes.
+
+- **Sharing:** Share originals or modifications for free. Keep the copyright notices, credit DTKJS, and include the project link and full license. Describe your changes and use the same license for the project materials and adaptations.
+- **No commercial use:** Don't sell the firmware, plugins, or assets, charge for flashing, or preinstall them on robots for sale, even at no separate charge.
+
+The license covers the code, firmware, plugins, bridge, documentation, animations, and sounds that DTKJS has the right to license. [Third-party components](firmware/licenses/README.en.md) retain their own licenses.
+
+[Non-Commercial License 1.0](LICENSE) · [中文译文](LICENSE.zh-CN.md)
+
 ## Contributors and acknowledgments
 
 Created and maintained by **DTKJS**, with development assistance from **DeepSeek V4.1 Flash** (via DSH) and **GPT-6.3 Astra** (via OpenAI Codex).
@@ -66,4 +77,4 @@ Thanks to M5Stack and the community for creating [StackChan](https://github.com/
 
 ---
 
-This community project is not an official product of the device manufacturer or AI platforms. No open-source license has been selected for the project.
+This community project is not an official product of the device manufacturer or AI platforms.

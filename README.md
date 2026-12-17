@@ -1,6 +1,6 @@
 # StackChan AI Companion
 
-**简体中文** · [English](README.en.md)　|　[下载双语套件](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.15/StackChan-Suite-2026.12.15-zh-en.zip) · [版本说明](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.15) · [连接指南](CONNECTION.md)
+**简体中文** · [English](README.en.md)　|　[下载双语套件](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.15/StackChan-Suite-2026.12.15-zh-en.zip) · [版本说明](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.15) · [连接指南](CONNECTION.md) · [非商业使用许可](LICENSE.zh-CN.md)
 
 让桌面的 M5Stack StackChan 显示 Codex 和 DeepSeek Harness（DSH）的工作状态。读文件时，机器人戴上眼镜；搜索时，它举起放大镜；运行测试时，屏幕上会出现试管。你可以只安装一款插件，也可以让两款助手共用一台机器人。
 
@@ -56,6 +56,17 @@
 - [文件校验与离线测试](DEVELOPMENT.md) · [固件构建](firmware/README.md) · [版本说明](RELEASE-NOTES.md)
 - [状态编码](bridge/events.py) · [表情映射](firmware/StackChanStatus/neon_state.h) · [第三方组件声明](firmware/licenses/README.md)
 
+## 非商业使用许可
+
+希望 StackChan 也能来到你的桌面上。你可以直接用这 **24 种 Neon 表情**，也可以改动画、改代码，接入自己喜欢的助手。**非商业使用免费，无需单独申请，也不必公开自用的修改。**
+
+- **免费分享**：分享原版或修改版时，请保留版权声明和 DTKJS 署名，附上项目链接和许可全文，注明改动，并对项目内容及其改编部分沿用同一许可。
+- **禁止商用**：不得出售固件、插件或素材，不得收费代刷，也不得将它们预装到出售的机器人中，即使不单独收费。
+
+本许可涵盖 DTKJS 有权授权的代码、固件、插件、桥接程序、文档、动画及音效。[第三方组件](firmware/licenses/README.md)仍按各自的许可证使用。
+
+[非商业使用许可证 1.0（中文）](LICENSE.zh-CN.md) · [English original](LICENSE)
+
 ## 贡献者与致谢
 
 本项目由 **DTKJS** 发起并维护，**DeepSeek V4.1 Flash**（DSH）和 **GPT-6.3 Astra**（OpenAI Codex）协助开发。
@@ -66,4 +77,4 @@
 
 ---
 
-本项目由社区维护，并非设备厂商或 AI 平台的官方产品。项目尚未指定开源许可证。
+本项目由社区维护，并非设备厂商或 AI 平台的官方产品。
