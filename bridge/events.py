@@ -5,7 +5,7 @@ import json
 HOST = "127.0.0.1"
 PORT = 47653
 PATH = "/event"
-SOURCES = ("dsh", "codex")
+SOURCES = ("dsh", "codex", "antigravity")
 STATES = ("idle", "thinking", "reading", "searching", "coding", "running", "waiting", "done", "error", "other")
 CODES = {state: i for i, state in enumerate(STATES)}
 

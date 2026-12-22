@@ -15,8 +15,36 @@ class LifecycleTests(unittest.TestCase):
     def test_process_selection(self):
         self.assertEqual(source_for('C:/WindowsApps/OpenAI.Codex_26.12/app/ChatGPT.exe'), 'codex')
         self.assertEqual(source_for('E:/DS Harness/DeepSeek Harness.exe'), 'dsh')
+        self.assertEqual(source_for('C:/Users/example/AppData/Local/Programs/Antigravity/Antigravity.exe'), 'antigravity')
+        self.assertIsNone(source_for('C:/Users/example/AppData/Local/Programs/Antigravity/resources/bin/language_server.exe'))
         self.assertIsNone(source_for('C:/WindowsApps/OpenAI.Codex_26.12/app/resources/codex.exe'))
         self.assertIsNone(source_for('C:/other/ChatGPT.exe'))
+
+    def test_three_agent_lifecycle_exits_only_when_all_close(self):
+        now, owners = [0], {'dsh', 'codex', 'antigravity'}
+        lifetime = DesktopLifetime(lambda: owners.copy(), lambda: now[0])
+        sessions = Sessions()
+        self.assertTrue(lifetime.active(sessions))
+        sessions.update('dsh', 's1', 'reading')
+        sessions.update('codex', 's2', 'running')
+        sessions.update('antigravity', 's3', 'coding')
+        owners.remove('dsh')
+        now[0] = 1
+        self.assertTrue(lifetime.active(sessions))
+        self.assertEqual(sessions.entries['dsh'], {})
+        owners.remove('codex')
+        now[0] = 2
+        self.assertTrue(lifetime.active(sessions))
+        self.assertEqual(sessions.entries['codex'], {})
+        self.assertEqual(sessions.snapshot(), ('coding', 'AGY CODING'))
+        sessions.update('antigravity', 's3', 'searching', 'WEBSEARCHING')
+        self.assertEqual(sessions.snapshot(), ('searching', 'AGY WEBSEARCHING'))
+        owners.remove('antigravity')
+        now[0] = 3
+        self.assertTrue(lifetime.active(sessions))
+        self.assertEqual(sessions.snapshot()[0], 'idle')
+        now[0] = 6
+        self.assertFalse(lifetime.active(sessions))
 
     def test_both_launch_orders_and_cleanup(self):
         for first, second in [('dsh', 'codex'), ('codex', 'dsh')]:

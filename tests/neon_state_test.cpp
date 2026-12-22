@@ -40,4 +40,9 @@ int main() {
     assert(timeline.select(1600, false, true, status::Idle, "") == Face::idle);
     timeline.intro(Face::waking, 400);
     assert(face("SC 6 CODEX WAITING\n") == Face::waiting);
+    assert(face("SC 1 AGY PLANNING\n") == Face::planning);
+    assert(face("SC 1 AGY RESPONDING\n") == Face::responding);
+    assert(face("SC 3 AGY WEBSEARCHING\n") == Face::websearching);
+    assert(face("SC 5 AGY TESTING\n") == Face::testing);
+    assert(face("SC 4 AGY edit_file\n") == Face::coding);
 }

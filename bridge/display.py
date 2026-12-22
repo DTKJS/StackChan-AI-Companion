@@ -120,7 +120,7 @@ class Titles:
         return details
 
 
-def approval_visible():
+def _approval_call(func_name):
     if os.name != 'nt':
         return False
     root = Path(__file__).resolve().parents[1]
@@ -128,6 +128,14 @@ def approval_visible():
         root = root.parent
     try:
         dll = ctypes.CDLL(str(root / '.build' / 'codex_approval.dll'))
-        return dll.approval_visible() == 1
+        return getattr(dll, func_name)() == 1
     except (AttributeError, OSError):
         return False
+
+
+def approval_visible():
+    return _approval_call('approval_visible')
+
+
+def agy_approval_visible():
+    return _approval_call('agy_approval_visible')

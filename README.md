@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md)　|　[下载双语套件](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.15/StackChan-Suite-2026.12.15-zh-en.zip) · [版本说明](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.15) · [连接指南](CONNECTION.md) · [非商业使用许可](LICENSE.zh-CN.md)
 
-让桌面的 M5Stack StackChan 显示 Codex 和 DeepSeek Harness（DSH）的工作状态。读文件时，机器人戴上眼镜；搜索时，它举起放大镜；运行测试时，屏幕上会出现试管。你可以只安装一款插件，也可以让两款助手共用一台机器人。
+让桌面的 M5Stack StackChan 显示 DeepSeek Harness（DSH）、Codex 和 Antigravity 的工作状态。读文件时，机器人戴上眼镜；搜索时，它举起放大镜；运行测试时，屏幕上会出现试管。你可以只安装一款插件，也可以让三款助手共用一台机器人。
 
 ![从运行到思考、读取和编程时的眨眼过渡](firmware/preview/blink-30fps.gif)
 
@@ -15,9 +15,12 @@
 
 | 组件 | 版本与说明 | 从仓库安装 | 从独立包安装 |
 |---|---|---|---|
-| Codex | [0.3.0 · 安装指南](CODEX.md) | 仓库根目录 | 含 `.agents/` 的解压目录 |
+| Codex | [0.3.0 · 安装指南](CODEX.md) | `plugins/stackchan-codex/` | 含 `.agents/` 的解压目录 |
 | DeepSeek Harness | [0.5.0 · 安装指南](DSH.md) | `dsh-plugin/` | `stackchan-status/` |
+| Antigravity | [0.1.0 · 安装指南](ANTIGRAVITY.md) | `plugins/stackchan-antigravity/` | 当前随源码提供 |
 | K151 固件 | [Neon BLE + HUD · 2026.12.15](firmware/README.md) | `firmware/` | 含 `images/` 的解压目录 |
+
+> Antigravity 插件已加入当前源码仓库。历史 `v2026.12.15` Release 文件保持不变，若从 Release 安装，请另外从本仓库取得 `plugins/stackchan-antigravity/`。
 
 > **刷写前请备份。** 整片写入会覆盖原有固件、设置和蓝牙配对信息。主程序和动画补充帧已在 K151 上运行；重新组装的整片镜像已通过离线校验，尚未单独进行整片刷写测试。请先阅读[固件指南](firmware/README.md)。
 
@@ -29,9 +32,9 @@
 | 仅蓝牙 | `ble` | 通过已配对的低功耗蓝牙设备传输。需配置 `bleAddress`。 |
 | 自动切换 | `auto` | 优先使用 USB。串口不可用时尝试已配对的蓝牙设备，USB 恢复后切回。需配置 `bleAddress`。 |
 
-两款插件共用一个本地桥接程序。配置按需启动后，打开任一桌面应用即可启动桥接；两款应用都完全退出后，桥接通常会在约 3 秒后关闭。最小化到系统托盘不等于退出。
+三款插件共用一个本地桥接程序。配置按需启动后，打开 DSH、Codex 或 Antigravity 任一桌面应用即可启动桥接；三款应用都完全退出后，桥接通常会在约 3 秒后关闭。最小化到系统托盘不等于退出。
 
-同时使用两款助手时，需要用户处理的请求优先于进行中的工作，工作又优先于完成或错误提示。同一优先级下，显示最近更新的助手。机器人仅提示审批请求，不会执行批准操作。
+同时使用多个助手时，需要用户处理的请求优先于进行中的工作，工作又优先于完成或错误提示。同一优先级下，显示最近更新的助手。机器人仅提示审批请求，不会执行批准操作。
 
 ## 24 种表情
 
@@ -45,7 +48,7 @@
 
 动画目标帧率为 30 FPS，常规表情通过约 240 毫秒的眨眼动作切换。机器人还会通过灯光、声音和头部动作提示状态变化。
 
-表情由实际事件触发，不会定时轮播。DSH 0.5.0 暂不区分分析、审阅和检查这三种活动；Codex 的内置网页搜索和回复阶段可能需要[可选事件源](OPTIONAL-EVENTS.md)。无法判断具体活动时，屏幕会保留基础状态。
+表情由实际事件触发，不会定时轮播。DSH 0.5.0 暂不区分分析、审阅和检查这三种活动；Codex 的内置网页搜索和回复阶段可能需要[可选事件源](OPTIONAL-EVENTS.md)。Antigravity 通过原生生命周期 Hook 发送 `AGY` 来源，并支持计划、分析、读取、编程、测试、构建、调试和等待输入等细分状态。无法判断具体活动时，屏幕会保留基础状态。
 
 ## 数据与隐私
 
@@ -53,7 +56,7 @@
 
 ## 开发与验证
 
-- [文件校验与离线测试](DEVELOPMENT.md) · [固件构建](firmware/README.md) · [版本说明](RELEASE-NOTES.md)
+- [文件校验与离线测试](DEVELOPMENT.md) · [固件构建](firmware/README.md) · [版本说明](RELEASE-NOTES.md) · [Antigravity 安装](ANTIGRAVITY.md)
 - [状态编码](bridge/events.py) · [表情映射](firmware/StackChanStatus/neon_state.h) · [第三方组件声明](firmware/licenses/README.md)
 
 ## 非商业使用许可
@@ -73,7 +76,7 @@
 
 感谢 M5Stack 和社区成员共同打造了 [StackChan](https://github.com/m5stack/StackChan)。
 
-*一个人，两个 AI 模型，一台桌面机器人。*
+*一个人，三个助手，一台桌面机器人。*
 
 ---
 

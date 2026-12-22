@@ -1,0 +1,11 @@
+{
+  "name": "stackchan-antigravity",
+  "displayName": "StackChan Antigravity Status",
+  "version": "0.1.0",
+  "description": "Show local Antigravity agent lifecycle phases on the M5Stack StackChan desk companion via the local loopback bridge.",
+  "suggestedPrompts": [
+    "测试 StackChan 插件的 Hook 状态上报是否正常",
+    "用 --preview 模式本地预览 StackChan 桥接输出",
+    "启动 StackChan 串口桥接连接到桌面小机器人"
+  ]
+}

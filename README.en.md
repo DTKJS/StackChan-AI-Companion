@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**　|　[Download the bilingual suite](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.15/StackChan-Suite-2026.12.15-zh-en.zip) · [Release notes](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.15) · [Connection guide](CONNECTION.en.md) · [Non-commercial license](LICENSE)
 
-See what Codex and DeepSeek Harness (DSH) are doing on your M5Stack StackChan. Your robot puts on glasses when an assistant reads a file, raises a magnifying glass during a search, and shows a test tube while tests run. Install either plugin or share one robot between both assistants.
+See what DeepSeek Harness (DSH), Codex, and Antigravity are doing on your M5Stack StackChan. Your robot puts on glasses when an assistant reads a file, raises a magnifying glass during a search, and shows a test tube while tests run. Install one plugin or share one robot between all three assistants.
 
 ![A blink between running, thinking, reading, and coding](firmware/preview/blink-30fps.gif)
 
@@ -15,9 +15,12 @@ See what Codex and DeepSeek Harness (DSH) are doing on your M5Stack StackChan. Y
 
 | Component | Version and guide | From the repository | From a component ZIP |
 |---|---|---|---|
-| Codex | [0.3.0 · Installation](CODEX.en.md) | Repository root | Extracted folder containing `.agents/` |
+| Codex | [0.3.0 · Installation](CODEX.en.md) | `plugins/stackchan-codex/` | Extracted folder containing `.agents/` |
 | DeepSeek Harness | [0.5.0 · Installation](DSH.en.md) | `dsh-plugin/` | `stackchan-status/` |
+| Antigravity | [0.1.0 · Installation](ANTIGRAVITY.en.md) | `plugins/stackchan-antigravity/` | Included in the source repository for now |
 | K151 firmware | [Neon BLE + HUD · 2026.12.15](firmware/README.en.md) | `firmware/` | Extracted folder containing `images/` |
+
+> The Antigravity plugin is included in the current source tree. Historical `v2026.12.15` release files remain unchanged; if you install from that release, also obtain `plugins/stackchan-antigravity/` from this repository.
 
 > **Back up your robot before flashing.** A full flash overwrites firmware, settings, and Bluetooth bonds. The application and additional animation frames have run on a K151. The assembled full image has passed offline checks but has not been flashed to a device as a single image. Read the [firmware guide](firmware/README.en.md) before proceeding.
 
@@ -29,9 +32,9 @@ See what Codex and DeepSeek Harness (DSH) are doing on your M5Stack StackChan. Y
 | Bluetooth only | `ble` | Uses a paired BLE device. Requires `bleAddress`. |
 | Automatic | `auto` | Prefers USB, tries the paired BLE device when the serial port is unavailable, and switches back when USB recovers. Requires `bleAddress`. |
 
-Both plugins use one local bridge. Once you configure on-demand startup, opening either desktop app starts the bridge. It normally exits about three seconds after both apps have quit. Minimizing an app to the system tray does not count as quitting.
+All three plugins use one local bridge. Once on-demand startup is configured, opening DSH, Codex, or Antigravity starts the bridge. It normally exits about three seconds after all three apps have quit. Minimizing an app to the system tray does not count as quitting.
 
-When both assistants are active, requests for user input take priority over ongoing work. Ongoing work takes priority over completion and error notifications. Ties go to the assistant with the most recent update. The robot indicates an approval request but cannot approve it.
+When multiple assistants are active, requests for user input take priority over ongoing work. Ongoing work takes priority over completion and error notifications. Ties go to the assistant with the most recent update. The robot indicates an approval request but cannot approve it.
 
 ## 24 expressions
 
@@ -45,7 +48,7 @@ When both assistants are active, requests for user input take priority over ongo
 
 Animations target 30 FPS. Most expressions transition with a blink lasting about 240 ms. Lights, sounds, and head movements also signal changes in activity.
 
-Expressions follow events rather than cycling on a timer. DSH 0.5.0 does not report analysis, review, or checking as separate activities. Built-in web search and response streaming in Codex may require [optional event sources](OPTIONAL-EVENTS.en.md). If a specific activity cannot be identified, the basic state remains visible.
+Expressions follow events rather than cycling on a timer. DSH 0.5.0 does not report analysis, review, or checking as separate activities. Built-in web search and response streaming in Codex may require [optional event sources](OPTIONAL-EVENTS.en.md). Antigravity uses native lifecycle hooks and supports detailed planning, analysis, reading, coding, testing, building, debugging, and waiting-for-input states. If a specific activity cannot be identified, the basic state remains visible.
 
 ## Data and privacy
 
@@ -53,7 +56,7 @@ Plugins send the source, a SHA-256 hash of the session ID, a state, and an optio
 
 ## Development and verification
 
-- [Checksums and offline tests](DEVELOPMENT.en.md) · [Firmware build](firmware/README.en.md) · [Release notes](RELEASE-NOTES.en.md)
+- [Checksums and offline tests](DEVELOPMENT.en.md) · [Firmware build](firmware/README.en.md) · [Release notes](RELEASE-NOTES.en.md) · [Antigravity installation](ANTIGRAVITY.en.md)
 - [State codes](bridge/events.py) · [Expression mapping](firmware/StackChanStatus/neon_state.h) · [Third-party notices](firmware/licenses/README.en.md)
 
 ## Non-commercial license
@@ -73,7 +76,7 @@ Created and maintained by **DTKJS**, with development assistance from **DeepSeek
 
 Thanks to M5Stack and the community for creating [StackChan](https://github.com/m5stack/StackChan) together.
 
-*One human, two AI models, one little desktop companion.*
+*One human, three assistants, one little desktop companion.*
 
 ---
 

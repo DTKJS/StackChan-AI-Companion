@@ -49,7 +49,7 @@ codex plugin list --marketplace stackchan-local --json
 
 脚本为当前用户注册 `StackChan-Codex-OnDemand`。它监听 Windows AppModel 事件 201，匹配 `OpenAI.Codex_2p2nqsd0c76g0!App`，并使用内置的 `pythonw.exe`。这不是开机启动项，也不会因单独运行 CLI 而触发。若安装路径或应用标识不匹配，请使用手动方式。
 
-完全退出并重新打开 Codex，再创建本地会话。若 DSH 已启动桥接，请勿手动启动第二个实例。两款桌面应用都退出后，桥接通常会在约 3 秒后关闭。
+完全退出并重新打开 Codex，再创建本地会话。若 DSH 或 Antigravity 已启动桥接，请勿手动启动第二个实例。三款桌面应用都退出后，桥接通常会在约 3 秒后关闭。
 
 ### 手动启动
 

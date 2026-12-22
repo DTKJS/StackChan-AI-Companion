@@ -1,12 +1,15 @@
 #pragma once
 #include <stddef.h>
+#include <stdint.h>
 #include <string.h>
 
 namespace status {
 enum State { Idle, Thinking, Reading, Searching, Coding, Running, Waiting, Done, Error, Other };
+enum class Agent : uint8_t { Dsh, Codex, Antigravity };
 
 struct Frame {
     State phase = Idle;
+    Agent agent = Agent::Dsh;
     bool codex = false;
     char label[16] = {};   // what the agent is doing right now, e.g. "grep"
 };
@@ -35,17 +38,23 @@ public:
             const bool ok = !overflow_ && used_ >= 4 && memcmp(line_, "SC ", 3) == 0 && valid(line_[3]);
             if (ok) {
                 result.phase = static_cast<State>(line_[3] - '0');
+                result.agent = Agent::Dsh;
                 result.codex = false;
                 result.label[0] = '\0';
                 if (used_ > 5 && line_[4] == ' ') {
                     size_t length = used_ - 5;
                     if (length > 0 && line_[used_ - 1] == '\r') --length;
-                    // A reserved label prefix keeps old single-agent displays readable.
+                    // Reserved label prefixes keep old single-agent displays readable.
                     const char* label = line_ + 5;
                     if (length > 6 && memcmp(label, "CODEX ", 6) == 0) {
+                        result.agent = Agent::Codex;
                         result.codex = true;
                         label += 6;
                         length -= 6;
+                    } else if (length > 4 && memcmp(label, "AGY ", 4) == 0) {
+                        result.agent = Agent::Antigravity;
+                        label += 4;
+                        length -= 4;
                     }
                     if (length > sizeof(result.label) - 1) length = sizeof(result.label) - 1;
                     memcpy(result.label, label, length);

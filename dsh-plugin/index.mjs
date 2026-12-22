@@ -492,7 +492,7 @@ async function startBridge(settings) {
       : ['-B', bridgePy, '--port', settings.comPort];
     args.push('--bridge-port', String(settings.bridgePort));
     if (process.platform === 'win32') {
-      // The shared bridge monitors the two desktop applications itself. Do not
+      // The shared bridge monitors all supported desktop applications itself. Do not
       // let Electron closing its plugin host take Codex's serial connection down.
       const pythonw = python.replace(/python\.exe$/i, 'pythonw.exe');
       if (existsSync(pythonw)) command = pythonw;

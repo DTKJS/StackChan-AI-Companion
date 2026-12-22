@@ -2,7 +2,7 @@
 
 **简体中文** · [English](CONNECTION.en.md)
 
-两款插件使用相同的配置。只安装 Codex 时，配置文件也位于 `%USERPROFILE%\.dsh\stackchan-status.json`，不需要另装 DSH。Windows 文件资源管理器可以直接打开 `%USERPROFILE%`。
+DSH 和 Codex 使用相同的桥接配置；Antigravity 使用插件环境变量指向同一个仓库。只安装 Codex 时，配置文件也位于 `%USERPROFILE%\.dsh\stackchan-status.json`，不需要另装 DSH。Windows 文件资源管理器可以直接打开 `%USERPROFILE%`。
 
 ## 1. 选择连接模式
 
@@ -51,7 +51,8 @@
 
 - **仅使用 DSH**：建议将 `pythonPath` 设为已安装依赖的 `python.exe` 的完整路径。通常无需设置 `workspacePath`。
 - **仅使用 Codex**：按需启动任务使用 Codex 自带的 Python。`pythonPath` 和 `autoStartBridge` 不能更改该任务的解释器或开关。
-- **同时使用两款插件**：按 Codex 安装指南准备依赖。将 `workspacePath` 设为包含 `bridge/bridge.py` 和 `.build/` 的仓库根目录或 Codex 独立包根目录，例如 `D:/StackChan`。将 `pythonPath` 设为同一套 Python 的 `python.exe` 完整路径。这样即使先启动 DSH，也能使用相同的桥接程序、蓝牙依赖和审批识别组件。
+- **同时使用 DSH 和 Codex**：按 Codex 安装指南准备依赖。将 `workspacePath` 设为包含 `bridge/bridge.py` 和 `.build/` 的仓库根目录或 Codex 独立包根目录，例如 `D:/StackChan`。将 `pythonPath` 设为同一套 Python 的 `python.exe` 完整路径。这样即使先启动 DSH，也能使用相同的桥接程序、蓝牙依赖和审批识别组件。
+- **加入 Antigravity**：安装 `plugins/stackchan-antigravity/`，并设置 `STACKCHAN_WORKSPACE` 为同一个仓库根目录，或设置 `STACKCHAN_BRIDGE_SCRIPT` 为同一个 `bridge/bridge.py`。三款应用会共同保活这一份桥接。
 
 JSON 路径建议使用 `/`。请填写实际路径，不要写入 `$py`、`$HOME` 或 `%USERPROFILE%`。建议保留端口 `47653`。如需更改，请同时修改 `bridgePort`，并在打开两款应用前将环境变量 `STACKCHAN_BRIDGE_PORT` 设为相同值。环境变量可能覆盖文件配置。
 

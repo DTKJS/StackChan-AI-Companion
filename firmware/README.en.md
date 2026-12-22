@@ -21,7 +21,7 @@ The application and additional frames have run on a K151. **The assembled 16 MiB
 
 ## 2. Check the device and back it up
 
-Open PowerShell in the folder containing `images/`. Verify `SHA256SUMS.txt` first. Quit both desktop apps, serial monitors, and other programs using the serial port. Use a USB data cable, maintain stable power, and leave space for head movement. Bluetooth carries status updates only; it cannot flash the firmware.
+Open PowerShell in the folder containing `images/`. Verify `SHA256SUMS.txt` first. Quit DSH, Codex, Antigravity, serial monitors, and other programs using the serial port. Use a USB data cable, maintain stable power, and leave space for head movement. Bluetooth carries status updates only; it cannot flash the firmware.
 
 These examples use esptool 5.1.0. Replace `COM7` with your actual port.
 

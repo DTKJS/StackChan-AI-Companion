@@ -816,6 +816,22 @@ const char* upperLabel() {
     return buffer;
 }
 
+const char* agentShortName(Agent agent) {
+    switch (agent) {
+        case Agent::Codex: return "CODEX";
+        case Agent::Antigravity: return "AGY";
+        default: return "DSH";
+    }
+}
+
+const char* agentLongName(Agent agent) {
+    switch (agent) {
+        case Agent::Codex: return "CODEX";
+        case Agent::Antigravity: return "ANTIGRAVITY";
+        default: return "DEEPSEEK HARNESS";
+    }
+}
+
 void drawBubbles() {
     auto& lcd = M5.Display;
     lcd.fillRect(0, kSize, lcd.width(), lcd.height() - kSize, TFT_BLACK);
@@ -823,12 +839,12 @@ void drawBubbles() {
     const auto& clip = eyesPlayer.clip();
     // An unlabelled SC 0 contains no agent identity. Do not invent a DSH session.
     const bool device = !online || asleep || current.phase == Idle;
-    const char* agent = device ? "DEVICE" : (current.codex ? "CODEX" : "DSH");
+    const char* agent = device ? "DEVICE" : agentShortName(current.agent);
     const char* detail = device ? clip.name : (current.label[0] ? upperLabel() : kLabels[current.phase]);
     bubble(agent, detail, clip.tint);
 #else
     if (online && current.phase != Idle) {
-        bubble(current.codex ? "CODEX" : "DSH", current.label[0] ? upperLabel() : kLabels[current.phase],
+        bubble(agentShortName(current.agent), current.label[0] ? upperLabel() : kLabels[current.phase],
                kColors[current.phase]);
     }
 #endif
@@ -840,8 +856,7 @@ void drawDashboard() {
     lcd.setTextColor(kWhite, TFT_BLACK);
     lcd.setTextSize(2);
     lcd.setCursor(13, 18);
-    lcd.print(!online || current.phase == Idle ? "AGENT STATUS" :
-              current.codex ? "CODEX" : "DEEPSEEK HARNESS");
+    lcd.print(!online || current.phase == Idle ? "AGENT STATUS" : agentLongName(current.agent));
     lcd.setTextSize(1);
     lcd.setTextColor(online ? kColors[Done] : kColors[Idle], TFT_BLACK);
     lcd.setCursor(248, 23);
@@ -1128,7 +1143,7 @@ void loop() {
         changed |= viaBle != wireless;
         viaBle = wireless;
 #endif
-        changed |= !online || current.phase != next.phase || current.codex != next.codex ||
+        changed |= !online || current.phase != next.phase || current.agent != next.agent ||
                    strcmp(current.label, next.label) != 0;
         notifyStateChange(current, next);
         current = next;

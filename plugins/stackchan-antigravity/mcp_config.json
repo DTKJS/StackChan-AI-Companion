@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "stackchan-antigravity-launcher": {
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "scripts\\launcher.cmd"
+      ]
+    }
+  }
+}

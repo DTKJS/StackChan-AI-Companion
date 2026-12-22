@@ -14,6 +14,8 @@ def source_for(path):
     if ('\\openai.codex_' in path and
             path.endswith(('\\app\\chatgpt.exe', '\\app\\codex.exe'))):
         return 'codex'
+    if path.endswith('\\antigravity.exe'):
+        return 'antigravity'
     return None
 
 
@@ -42,7 +44,7 @@ def windows_sources():
         entry = Entry(size=ct.sizeof(Entry))
         more = k.Process32FirstW(snap, ct.byref(entry))
         while more:
-            if (entry.name.casefold() in ('deepseek harness.exe', 'chatgpt.exe', 'codex.exe')
+            if (entry.name.casefold() in ('deepseek harness.exe', 'chatgpt.exe', 'codex.exe', 'antigravity.exe')
                     and k.ProcessIdToSessionId(entry.pid, ct.byref(other)) and own.value == other.value):
                 handle = k.OpenProcess(0x1000, False, entry.pid)  # QUERY_LIMITED_INFORMATION
                 if handle:
@@ -52,7 +54,7 @@ def windows_sources():
                             source = source_for(path.value)
                             if source:
                                 sources.add(source)
-                                if len(sources) == 2:
+                                if len(sources) == 3:
                                     break
                     finally:
                         k.CloseHandle(handle)

@@ -2,7 +2,7 @@
 
 [简体中文](CONNECTION.md) · **English**
 
-Both plugins read `%USERPROFILE%\.dsh\stackchan-status.json`. This path also applies to Codex-only installations. You do not need to install DSH. You can open `%USERPROFILE%` directly in Windows File Explorer.
+DSH and Codex share the bridge configuration; Antigravity uses plugin environment variables to point to the same repository. Both the DSH and Codex-only configurations use `%USERPROFILE%\.dsh\stackchan-status.json`; you do not need to install DSH for Codex. You can open `%USERPROFILE%` directly in Windows File Explorer.
 
 ## 1. Choose a connection mode
 
@@ -51,7 +51,8 @@ Create the `.dsh` folder and file if needed. Save as **UTF-8 without a BOM** and
 
 - **DSH only:** Set `pythonPath` to the full path of the `python.exe` that has the required packages. Normally, leave `workspacePath` unset.
 - **Codex only:** The on-demand task uses the Python runtime bundled with Codex. Neither `pythonPath` nor `autoStartBridge` changes that task’s interpreter or enables or disables the task.
-- **Both plugins:** Install dependencies as described in the Codex guide. Set `workspacePath` to the repository root or Codex package root containing `bridge/bridge.py` and `.build/`, for example `D:/StackChan`. Set `pythonPath` to the full path of the same runtime’s `python.exe`. This lets DSH use the same bridge, Bluetooth packages, and approval detection helper even when DSH starts first.
+- **DSH and Codex together:** Install dependencies as described in the Codex guide. Set `workspacePath` to the repository root or Codex package root containing `bridge/bridge.py` and `.build/`, for example `D:/StackChan`. Set `pythonPath` to the full path of the same runtime’s `python.exe`. This lets DSH use the same bridge, Bluetooth packages, and approval detection helper even when DSH starts first.
+- **Add Antigravity:** Install `plugins/stackchan-antigravity/` and set `STACKCHAN_WORKSPACE` to the same repository root, or set `STACKCHAN_BRIDGE_SCRIPT` to the same `bridge/bridge.py`. All three apps share that one bridge process.
 
 Use forward slashes in JSON paths. Enter the actual paths, not `$py`, `$HOME`, or `%USERPROFILE%`. Keep port `47653` unless you need to change it. If you choose another port, set both `bridgePort` and the `STACKCHAN_BRIDGE_PORT` environment variable to that value before opening either app. Environment variables can override the configuration file.
 

@@ -1,4 +1,4 @@
-"""Select the active DSH or Codex session and drive one StackChan over USB or paired BLE."""
+"""Select the active DSH, Codex, or Antigravity session and drive one StackChan."""
 import argparse
 from datetime import datetime
 import hashlib
@@ -95,6 +95,8 @@ class Sessions:
                 now = self.clock()
                 entries[session] = Activity(state, label, now + TTL[state], self.sequence,
                                             int(self.wall() * 1000))
+                if source == "antigravity" and state not in ("done", "error", "waiting"):
+                    self.approval_check.set()
             self.changed.set()
 
     def approval_candidates(self):
@@ -102,12 +104,25 @@ class Sessions:
             self.approval_check.clear()
             return {e.seq for e in self.entries['codex'].values() if e.check and e.deadline > self.clock()}
 
+    def agy_approval_candidates(self):
+        with self.lock:
+            now = self.clock()
+            return {e.seq for e in self.entries['antigravity'].values()
+                    if e.state not in ('done', 'error', 'idle', 'waiting') and e.deadline > now}
+
     def confirm_approval(self, candidates, visible):
         with self.lock:
             # Ignore results from a probe which raced PostToolUse or Stop.
             for key, entry in self.entries['codex'].items():
                 if entry.check and entry.seq in candidates and entry.visible != visible:
                     self.entries['codex'][key] = entry._replace(visible=visible)
+                    self.changed.set()
+
+    def confirm_agy_approval(self, candidates, visible):
+        with self.lock:
+            for key, entry in self.entries['antigravity'].items():
+                if entry.seq in candidates and entry.visible != visible:
+                    self.entries['antigravity'][key] = entry._replace(visible=visible)
                     self.changed.set()
 
     def active_codex(self):
@@ -182,6 +197,8 @@ class Sessions:
                                               ('running', 'TESTING'), ('running', 'BUILDING')}:
                         label = state.upper()
                     label = 'CODEX ' + label
+                elif source == "antigravity":
+                    label = 'AGY ' + (label if label else state.upper())
                 choices.append((rank, seq, state, label))
             return max(choices)[2:] if choices else ("idle", "")
 
@@ -319,13 +336,16 @@ class MidiLink:
 
 
 def watch_approval(sessions, shutdown):
-    from display import approval_visible
+    from display import agy_approval_visible, approval_visible
     # Never block serial output while Windows queries the accessibility tree.
     while not shutdown.is_set():
         pending = sessions.approval_candidates()
         if pending:
             sessions.confirm_approval(pending, approval_visible())
-        sessions.approval_check.wait(0.45 if pending else None)
+        agy_pending = sessions.agy_approval_candidates()
+        if agy_pending:
+            sessions.confirm_agy_approval(agy_pending, agy_approval_visible())
+        sessions.approval_check.wait(0.45 if (pending or agy_pending) else None)
 
 
 def run(port, preview, midi=None, bridge_port=PORT, lifetime=None, ble_address=None):
@@ -431,7 +451,7 @@ def demo(bridge_port=PORT):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bridge-port", type=int, default=PORT)
-    parser.add_argument("--desktop", action="store_true", help="exit when both desktop apps close")
+    parser.add_argument("--desktop", action="store_true", help="exit when all three supported desktop apps close")
     parser.add_argument('--ble', metavar='ADDRESS', help='paired BLE address; combine with --port to prefer USB')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--port", help="StackChan USB CDC COM port, e.g. COM6")

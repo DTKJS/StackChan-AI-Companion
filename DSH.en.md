@@ -48,7 +48,7 @@ Use the [connection guide](CONNECTION.en.md) to create or update `%USERPROFILE%\
 1. Open the desktop plugin manager. Enter the absolute path from step 1 in the package name or address field, then install and enable `stackchan-status`. Installing into the web profile alone does not enable the desktop plugin.
 2. Quit and reopen DSH. When `autoStartBridge` is enabled, the plugin checks the local port as DSH starts and launches the bridge if needed. It does not start independently at Windows boot.
 3. Open **StackChan Status** in Settings. You can detect and select a USB serial port, set the bridge port and Python path, and choose whether to start the bridge with DSH.
-4. Edit `transport`, `bleAddress`, and `workspacePath` in the JSON file. The settings page does not expose these fields. Quit both apps, then reopen the one you need. If Codex launched the bridge, the DSH restart button will not terminate that process.
+4. Edit `transport`, `bleAddress`, and `workspacePath` in the JSON file. The settings page does not expose these fields. Quit the relevant desktop apps, then reopen the one you need. If Codex or Antigravity launched the bridge, the DSH restart button will not terminate that process.
 
 ## 4. Verify the display
 

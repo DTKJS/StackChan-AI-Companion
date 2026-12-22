@@ -1,0 +1,57 @@
+{
+  "stackchan-status": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "cmd.exe /d /c \"scripts\\status.cmd\"",
+        "timeout": 2
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "cmd.exe /d /c \"scripts\\status.cmd\"",
+        "timeout": 2
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd.exe /d /c \"scripts\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd.exe /d /c \"scripts\\status.cmd\"",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "cmd.exe /d /c \"scripts\\status.cmd\"",
+        "timeout": 2
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "cmd.exe /d /c \"scripts\\status.cmd\"",
+        "timeout": 2
+      }
+    ]
+  }
+}

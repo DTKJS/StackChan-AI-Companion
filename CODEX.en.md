@@ -49,7 +49,7 @@ Review the commands from `stackchan-codex@stackchan-local` in Codex Hooks settin
 
 The script registers `StackChan-Codex-OnDemand` for the current user. It listens for Windows AppModel event 201 for `OpenAI.Codex_2p2nqsd0c76g0!App` and uses the bundled `pythonw.exe`. It does not run at boot or when only the CLI starts. Use manual startup if the runtime path or app ID differs on your system.
 
-Quit and reopen Codex, then start a new local session. If DSH has already started the bridge, do not start a second instance manually. The bridge normally closes about three seconds after both desktop apps have quit.
+Quit and reopen Codex, then start a new local session. If DSH or Antigravity has already started the bridge, do not start a second instance manually. The bridge normally closes about three seconds after all three supported desktop apps have quit.
 
 ### Start manually
 

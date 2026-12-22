@@ -32,4 +32,4 @@ foreach ($t in 'protocol_test','neon_state_test','ble_frame_test','status_hud_te
 
 ## Status protocol
 
-`bridge/events.py` defines ten basic codes, `SC 0` through `SC 9`. The bridge encodes the source and activity label in the frame. For example, `running` with `TESTING` produces `SC 5 TESTING` for DSH or `SC 5 CODEX TESTING` for Codex, followed by one LF byte. `firmware/StackChanStatus/neon_state.h` maps matching state and label pairs to expressions. USB and Bluetooth use the same protocol.
+`bridge/events.py` defines ten basic codes, `SC 0` through `SC 9`. The bridge encodes the source and activity label in the frame. For example, `running` with `TESTING` produces `SC 5 TESTING` for DSH, `SC 5 CODEX TESTING` for Codex, or `SC 5 AGY TESTING` for Antigravity, followed by one LF byte. `firmware/StackChanStatus/neon_state.h` maps matching state and label pairs to expressions. USB and Bluetooth use the same protocol.

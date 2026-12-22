@@ -48,7 +48,7 @@ $py = 'C:/Python312/python.exe'
 1. 打开“插件管理”，在“包名或地址”中填写第 1 步所选目录的绝对路径，安装并启用 `stackchan-status`。仅在 Web 版中安装插件不会在桌面版中启用它。
 2. 完全退出并重新打开 DSH。启用 `autoStartBridge` 后，插件会在 DSH 启动时检查本机端口，必要时启动桥接。它不会在 Windows 开机时独立运行。
 3. 在设置中打开 **StackChan Status**。可以检测并选择 USB 串口、设置桥接端口和 Python 路径，以及启用或关闭随 DSH 启动桥接的选项。
-4. `transport`、`bleAddress` 和 `workspacePath` 请在 JSON 文件中修改。设置页没有这些输入框。修改后请完全退出两款应用，再重新打开所需应用。若桥接由 Codex 启动，DSH 的重启按钮不会终止该进程。
+4. `transport`、`bleAddress` 和 `workspacePath` 请在 JSON 文件中修改。设置页没有这些输入框。修改后请完全退出相关桌面应用，再重新打开所需应用。若桥接由 Codex 或 Antigravity 启动，DSH 的重启按钮不会终止该进程。
 
 ## 4. 验证状态显示
 
