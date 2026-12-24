@@ -4,9 +4,9 @@
 
 ## 安装
 
-1. 请核对硬件。机器人应运行本项目的 Neon BLE + HUD 固件；仅安装插件不需要刷写固件。
-2. 将 `plugins/stackchan-antigravity/` 复制或链接到 Antigravity 的插件目录。
-3. 在 Windows 用户环境变量中设置仓库根目录：
+1. 请核对硬件。机器人应运行本项目的 `v2026.12.25` 及以上版本 Neon BLE + HUD 固件，以在主屏显示 `AGY` 气泡、详情页显示 `ANTIGRAVITY`。若机器人已刷写该版本固件，仅安装插件不需要重新刷写。
+2. 将 `plugins/stackchan-antigravity/` 复制或链接到 Antigravity 的插件目录（如从独立包 `stackchan-antigravity-0.1.0.zip` 安装，完整解压后即可在解压目录中找到 `plugins/stackchan-antigravity/`、`bridge/` 和 `.build/codex_approval.dll`）。
+3. 在 Windows 用户环境变量中设置仓库根目录（或独立包解压根目录）：
 
 ```powershell
 [Environment]::SetEnvironmentVariable('STACKCHAN_WORKSPACE', 'D:\StackChan-AI-Companion', 'User')
@@ -45,4 +45,4 @@ python -m pip install -r bridge/requirements.txt
 - `STACKCHAN_AUTO_START`：默认 `1`；设为 `0` 可关闭按需启动。
 - `STACKCHAN_SOURCE`：默认 `antigravity`，通常不需要修改。
 
-历史 `v2026.12.15` Release 不包含本插件；请从当前 GitHub 仓库取得 `plugins/stackchan-antigravity/`。
+本插件已随 `v2026.12.25` Release 作为独立压缩包（`stackchan-antigravity-0.1.0.zip`）与完整套件（`StackChan-Suite-2026.12.25.zip`）一起发布，也可直接从当前 GitHub 仓库源码安装。

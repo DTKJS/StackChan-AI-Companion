@@ -1,8 +1,8 @@
 # StackChan K151 固件指南
 
-**简体中文** · [English](README.en.md)　|　Neon BLE + HUD · 2026.12.15
+**简体中文** · [English](README.en.md)　|　Neon BLE + HUD · 2026.12.25
 
-**请核对硬件。** 本固件仅适用于 M5Stack StackChan K151（CoreS3、ESP32-S3、16 MiB Flash），需要匹配的底座和舵机。它不是通用 CoreS3 固件。若已使用本版固件，或仅更新电脑端插件，无需重新刷写。
+**请核对硬件。** 本固件仅适用于 M5Stack StackChan K151（CoreS3、ESP32-S3、16 MiB Flash），需要匹配的底座和舵机。它不是通用 CoreS3 固件。若已使用本版固件，或仅更新电脑端插件，无需重新刷写；若从 `v2026.12.15` 升级以支持 Antigravity（`AGY` / `ANTIGRAVITY` 显示），请使用下方方式 B 局部升级。
 
 ![Neon 系列 24 种表情预览](preview/firmware-preview.png)
 

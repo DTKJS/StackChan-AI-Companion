@@ -1,6 +1,6 @@
 # StackChan AI Companion
 
-[简体中文](README.md) · **English**　|　[Download the bilingual suite](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.15/StackChan-Suite-2026.12.15-zh-en.zip) · [Release notes](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.15) · [Connection guide](CONNECTION.en.md) · [Non-commercial license](LICENSE)
+[简体中文](README.md) · **English**　|　[Download the bilingual suite](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.25/StackChan-Suite-2026.12.25.zip) · [Release notes](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.25) · [Connection guide](CONNECTION.en.md) · [Non-commercial license](LICENSE)
 
 See what DeepSeek Harness (DSH), Codex, and Antigravity are doing on your M5Stack StackChan. Your robot puts on glasses when an assistant reads a file, raises a magnifying glass during a search, and shows a test tube while tests run. Install one plugin or share one robot between all three assistants.
 
@@ -17,10 +17,10 @@ See what DeepSeek Harness (DSH), Codex, and Antigravity are doing on your M5Stac
 |---|---|---|---|
 | Codex | [0.3.0 · Installation](CODEX.en.md) | `plugins/stackchan-codex/` | Extracted folder containing `.agents/` |
 | DeepSeek Harness | [0.5.0 · Installation](DSH.en.md) | `dsh-plugin/` | `stackchan-status/` |
-| Antigravity | [0.1.0 · Installation](ANTIGRAVITY.en.md) | `plugins/stackchan-antigravity/` | Included in the source repository for now |
-| K151 firmware | [Neon BLE + HUD · 2026.12.15](firmware/README.en.md) | `firmware/` | Extracted folder containing `images/` |
+| Antigravity | [0.1.0 · Installation](ANTIGRAVITY.en.md) | `plugins/stackchan-antigravity/` | `plugins/stackchan-antigravity/` in the extracted folder |
+| K151 firmware | [Neon BLE + HUD · 2026.12.25](firmware/README.en.md) | `firmware/` | Extracted folder containing `images/` |
 
-> The Antigravity plugin is included in the current source tree. Historical `v2026.12.15` release files remain unchanged; if you install from that release, also obtain `plugins/stackchan-antigravity/` from this repository.
+> If you are upgrading from `v2026.12.15` to use Antigravity, update both the desktop bridge and the K151 firmware to `v2026.12.25` for three-app on-demand lifecycle, approval prompt detection, and `AGY` / `ANTIGRAVITY` display support (partial firmware updates preserve Bluetooth bonds).
 
 > **Back up your robot before flashing.** A full flash overwrites firmware, settings, and Bluetooth bonds. The application and additional animation frames have run on a K151. The assembled full image has passed offline checks but has not been flashed to a device as a single image. Read the [firmware guide](firmware/README.en.md) before proceeding.
 
@@ -72,7 +72,7 @@ The license covers the code, firmware, plugins, bridge, documentation, animation
 
 ## Contributors and acknowledgments
 
-Created and maintained by **DTKJS**, with development assistance from **DeepSeek V4.1 Flash** (via DSH) and **GPT-6.3 Astra** (via OpenAI Codex).
+Created and maintained by **DTKJS**, with development assistance from **DeepSeek V4.1 Flash** (via DSH), **GPT-6.3 Astra** (via OpenAI Codex), and **Gemini Neon** (via Google Antigravity).
 
 Thanks to M5Stack and the community for creating [StackChan](https://github.com/m5stack/StackChan) together.
 

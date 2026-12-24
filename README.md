@@ -1,6 +1,6 @@
 # StackChan AI Companion
 
-**简体中文** · [English](README.en.md)　|　[下载双语套件](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.15/StackChan-Suite-2026.12.15-zh-en.zip) · [版本说明](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.15) · [连接指南](CONNECTION.md) · [非商业使用许可](LICENSE.zh-CN.md)
+**简体中文** · [English](README.en.md)　|　[下载双语套件](https://github.com/DTKJS/StackChan-AI-Companion/releases/download/v2026.12.25/StackChan-Suite-2026.12.25.zip) · [版本说明](https://github.com/DTKJS/StackChan-AI-Companion/releases/tag/v2026.12.25) · [连接指南](CONNECTION.md) · [非商业使用许可](LICENSE.zh-CN.md)
 
 让桌面的 M5Stack StackChan 显示 DeepSeek Harness（DSH）、Codex 和 Antigravity 的工作状态。读文件时，机器人戴上眼镜；搜索时，它举起放大镜；运行测试时，屏幕上会出现试管。你可以只安装一款插件，也可以让三款助手共用一台机器人。
 
@@ -17,10 +17,10 @@
 |---|---|---|---|
 | Codex | [0.3.0 · 安装指南](CODEX.md) | `plugins/stackchan-codex/` | 含 `.agents/` 的解压目录 |
 | DeepSeek Harness | [0.5.0 · 安装指南](DSH.md) | `dsh-plugin/` | `stackchan-status/` |
-| Antigravity | [0.1.0 · 安装指南](ANTIGRAVITY.md) | `plugins/stackchan-antigravity/` | 当前随源码提供 |
-| K151 固件 | [Neon BLE + HUD · 2026.12.15](firmware/README.md) | `firmware/` | 含 `images/` 的解压目录 |
+| Antigravity | [0.1.0 · 安装指南](ANTIGRAVITY.md) | `plugins/stackchan-antigravity/` | 解压目录中的 `plugins/stackchan-antigravity/` |
+| K151 固件 | [Neon BLE + HUD · 2026.12.25](firmware/README.md) | `firmware/` | 含 `images/` 的解压目录 |
 
-> Antigravity 插件已加入当前源码仓库。历史 `v2026.12.15` Release 文件保持不变，若从 Release 安装，请另外从本仓库取得 `plugins/stackchan-antigravity/`。
+> 若从 `v2026.12.15` 升级并计划使用 Antigravity，请将电脑端桥接与机器人固件一并升级至 `v2026.12.25`，以启用三端按需启停、审批弹窗检测以及 `AGY` / `ANTIGRAVITY` 屏幕显示（固件支持保留蓝牙配对的局部升级）。
 
 > **刷写前请备份。** 整片写入会覆盖原有固件、设置和蓝牙配对信息。主程序和动画补充帧已在 K151 上运行；重新组装的整片镜像已通过离线校验，尚未单独进行整片刷写测试。请先阅读[固件指南](firmware/README.md)。
 
@@ -72,7 +72,7 @@
 
 ## 贡献者与致谢
 
-本项目由 **DTKJS** 发起并维护，**DeepSeek V4.1 Flash**（DSH）和 **GPT-6.3 Astra**（OpenAI Codex）协助开发。
+本项目由 **DTKJS** 发起并维护，**DeepSeek V4.1 Flash**（DSH）、**GPT-6.3 Astra**（OpenAI Codex）和 **Gemini Neon**（Google Antigravity / 反重力）协助开发。
 
 感谢 M5Stack 和社区成员共同打造了 [StackChan](https://github.com/m5stack/StackChan)。
 

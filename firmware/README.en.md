@@ -1,8 +1,8 @@
 # StackChan K151 firmware guide
 
-[简体中文](README.md) · **English**　|　Neon BLE + HUD · 2026.12.15
+[简体中文](README.md) · **English**　|　Neon BLE + HUD · 2026.12.25
 
-**Check your hardware.** This firmware is for the M5Stack StackChan K151 (CoreS3, ESP32-S3, 16 MiB flash) with its matching base and servos. It is not a generic CoreS3 image. Skip flashing if you already have this firmware or are only updating a desktop plugin.
+**Check your hardware.** This firmware is for the M5Stack StackChan K151 (CoreS3, ESP32-S3, 16 MiB flash) with its matching base and servos. It is not a generic CoreS3 image. Skip flashing if you already have this firmware or are only updating a desktop plugin. If you are upgrading from `v2026.12.15` to enable Antigravity (`AGY` / `ANTIGRAVITY`) display support, use Method B (partial update) below.
 
 ![Preview of all 24 Neon expressions](preview/firmware-preview.png)
 

@@ -4,9 +4,9 @@
 
 ## Installation
 
-1. **Check your hardware.** The robot should run this project’s Neon BLE + HUD firmware. Installing the plugin alone does not require flashing.
-2. Copy or link `plugins/stackchan-antigravity/` into Antigravity’s plugin directory.
-3. Set the repository root as a Windows user environment variable:
+1. **Check your hardware.** The robot should run this project’s `v2026.12.25` (or newer) Neon BLE + HUD firmware to display `AGY` in the main bubble and `ANTIGRAVITY` on the detail page. Skip flashing if your robot already runs that build.
+2. Copy or link `plugins/stackchan-antigravity/` into Antigravity’s plugin directory (when installing from `stackchan-antigravity-0.1.0.zip`, extract the whole archive; it includes `plugins/stackchan-antigravity/`, `bridge/`, and `.build/codex_approval.dll`).
+3. Set the repository root (or extracted package root) as a Windows user environment variable:
 
 ```powershell
 [Environment]::SetEnvironmentVariable('STACKCHAN_WORKSPACE', 'D:\StackChan-AI-Companion', 'User')
@@ -45,4 +45,4 @@ The main bubble uses the `AGY` prefix and the detail page shows `ANTIGRAVITY`. T
 - `STACKCHAN_AUTO_START`: default `1`; set it to `0` to disable on-demand startup.
 - `STACKCHAN_SOURCE`: default `antigravity`; normally leave it unchanged.
 
-The historical `v2026.12.15` release does not contain this plugin. Get `plugins/stackchan-antigravity/` from the current GitHub repository.
+This plugin is included in the `v2026.12.25` release as `stackchan-antigravity-0.1.0.zip` and inside `StackChan-Suite-2026.12.25.zip`, or you can install it directly from this repository.
