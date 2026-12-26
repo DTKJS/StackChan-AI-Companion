@@ -4,6 +4,8 @@
 
 **请核对硬件。** 本固件仅适用于 M5Stack StackChan K151（CoreS3、ESP32-S3、16 MiB Flash），需要匹配的底座和舵机。它不是通用 CoreS3 固件。若已使用本版固件，或仅更新电脑端插件，无需重新刷写；若从 `v2026.12.15` 升级以支持 Antigravity（`AGY` / `ANTIGRAVITY` 显示），请使用下方方式 B 局部升级。
 
+> **获取预编译固件镜像（`images/`）：** 为保持源码仓库精简，预编译 `.bin` 镜像不存放在 Git 源码目录中。请直接从 [GitHub Releases](https://github.com/DTKJS/StackChan-AI-Companion/releases/latest) 下载 `stackchan-k151-neon-ble-hud-*.zip`（解压后即包含 `images/` 与 `SHA256SUMS.txt`），或在 **M5Burner** 中搜索 `StackChan-AI-Companion` 直接烧录。
+
 ![Neon 系列 24 种表情预览](preview/firmware-preview.png)
 
 本版支持 USB 串口和低功耗蓝牙（BLE）。动画目标帧率为 30 FPS，常规切换使用约 240 毫秒的眨眼过渡。状态栏显示连接方式和经过平滑处理的五格电量。触摸、头部动作、灯光和提示音均由设备控制。检测到 AXP2101 电源管理芯片时，固件会将充电电压上限设为 4.0 V，电量读数可能不会达到 100%。

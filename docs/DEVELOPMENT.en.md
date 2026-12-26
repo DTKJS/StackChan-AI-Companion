@@ -4,7 +4,7 @@
 
 ## Verify SHA-256 checksums
 
-Before editing any files, open PowerShell in the directory containing `SHA256SUMS.txt`. The release manifest covers downloadable assets. The manifest inside an archive covers its extracted contents. The repository manifest covers the source tree at that revision. Use the matching manifest. Checksums detect changes; they are not digital signatures.
+Before editing any files, open PowerShell in the directory containing `SHA256SUMS.txt` from [GitHub Releases](https://github.com/DTKJS/StackChan-AI-Companion/releases/latest) or an extracted release archive. The release manifest covers downloadable ZIP assets, while the manifest inside an archive covers its extracted contents. Use the matching manifest. Checksums detect changes; they are not digital signatures.
 
 ```powershell
 Get-Content -LiteralPath SHA256SUMS.txt | ForEach-Object {

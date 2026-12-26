@@ -4,7 +4,7 @@
 
 ## 核对 SHA-256
 
-请在修改文件前，在包含 `SHA256SUMS.txt` 的目录中打开 PowerShell。发布页的校验清单用于检查下载的附件，压缩包内的清单用于检查解压后的文件，仓库根目录的清单对应当前提交的源码。请勿混用。校验和用于检测文件变化，不是数字签名。
+请在修改文件前，在从 [GitHub Releases](https://github.com/DTKJS/StackChan-AI-Companion/releases/latest) 下载或解压后包含 `SHA256SUMS.txt` 的目录中打开 PowerShell。发布页的校验清单用于检查下载的压缩包附件，压缩包内的清单用于检查解压后的文件，请勿混用。校验和用于检测文件变化，不是数字签名。
 
 ```powershell
 Get-Content -LiteralPath SHA256SUMS.txt | ForEach-Object {

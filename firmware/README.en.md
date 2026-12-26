@@ -4,6 +4,8 @@
 
 **Check your hardware.** This firmware is for the M5Stack StackChan K151 (CoreS3, ESP32-S3, 16 MiB flash) with its matching base and servos. It is not a generic CoreS3 image. Skip flashing if you already have this firmware or are only updating a desktop plugin. If you are upgrading from `v2026.12.15` to enable Antigravity (`AGY` / `ANTIGRAVITY`) display support, use Method B (partial update) below.
 
+> **Where to get prebuilt `.bin` images (`images/`):** To keep the Git source repository lightweight, prebuilt firmware binaries are distributed via [GitHub Releases](https://github.com/DTKJS/StackChan-AI-Companion/releases/latest) (`stackchan-k151-neon-ble-hud-*.zip`, which includes `images/` and `SHA256SUMS.txt`) and **M5Burner** (`StackChan-AI-Companion`).
+
 ![Preview of all 24 Neon expressions](preview/firmware-preview.png)
 
 This build supports USB serial and Bluetooth Low Energy (BLE). Animations target 30 FPS, with a blink of about 240 ms between most expressions. The status bar shows the active connection and a smoothed five-segment battery gauge. The robot handles touch input, head movements, lights, and sounds. When it detects an AXP2101 power management chip, the firmware limits the charging voltage to 4.0 V, so the battery gauge may not reach 100%.

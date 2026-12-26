@@ -4,7 +4,7 @@
 
 项目主页：[DTKJS/StackChan-AI-Companion](https://github.com/DTKJS/StackChan-AI-Companion)
 
-[English original](LICENSE) · [返回项目首页](README.md)
+[English original](../LICENSE) · [返回中文首页](README.zh-CN.md) · [English Home](../README.md)
 
 ## 1. 适用范围
 
@@ -36,10 +36,10 @@
 
 ## 5. 第三方权利与例外
 
-第三方组件和另有许可的内容仍适用各自的许可条款。本许可不取代这些条款，也不限制其授予的权利，包括修改、替换或调试固件所含库的权利。详见[第三方组件声明](firmware/licenses/README.md)。适用法律本身允许的使用不受本许可限制。
+第三方组件和另有许可的内容仍适用各自的许可条款。本许可不取代这些条款，也不限制其授予的权利，包括修改、替换或调试固件所含库的权利。详见[第三方组件声明](../firmware/licenses/README.md)。适用法律本身允许的使用不受本许可限制。
 
 ## 6. 免责声明与责任限制
 
 在适用法律允许的范围内，项目内容按“现状”提供，不附带任何形式的保证。DTKJS 对因使用项目内容而产生的损害不承担责任。未明确授予的权利予以保留。
 
-如中文译文与[英文原文](LICENSE)存在差异，以英文原文为准。
+如中文译文与[英文原文](../LICENSE)存在差异，以英文原文为准。
